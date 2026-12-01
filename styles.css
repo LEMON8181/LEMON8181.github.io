@@ -974,8 +974,8 @@ body.theme-dark .hero-headline em {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0;
-  width: 45%;
+  right: -6%;
+  width: 43%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
@@ -1000,14 +1000,14 @@ body.theme-dark .about-bg-photo {
   inset: 0;
   z-index: 1;
   background-image:
-    linear-gradient(90deg, var(--bg) 0%, var(--bg) 50%, rgba(255, 255, 255, 0.12) 78%, rgba(255, 255, 255, 0) 100%);
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 56%, rgba(255, 255, 255, 0.12) 82%, rgba(255, 255, 255, 0) 100%);
   pointer-events: none;
 }
 
 body.theme-dark .about-bg-dither {
   background-image:
     radial-gradient(rgba(11, 11, 12, 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg) 0%, var(--bg) 50%, rgba(9, 9, 11, 0.32) 76%, rgba(9, 9, 11, 0.05) 100%);
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 56%, rgba(9, 9, 11, 0.32) 80%, rgba(9, 9, 11, 0.05) 100%);
   background-size: 2px 2px, 100% 100%;
 }
 

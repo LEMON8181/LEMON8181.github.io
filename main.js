@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (modalIframe) {
       externalUrl = `https://www.youtube.com/watch?v=${src}`;
       externalLabel = 'Watch on YouTube ↗';
-      modalIframe.src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&rel=0`;
+      modalIframe.src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&rel=0&cc_load_policy=0`;
       modalIframe.style.display = 'block';
     }
 
@@ -576,8 +576,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let introSpinning = true;
     let introSettling = false;
 
+    function disableYtCaptions(iframe) {
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['captions'] }), '*');
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: ['cc'] }), '*');
+      iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setOption', args: ['captions', 'track', {}] }), '*');
+    }
+
     function revealCard(card) {
       if (!card || card.dataset.userPaused === '1' || card.dataset.ytState !== '1') return;
+      disableYtCaptions(card.querySelector('iframe[data-arc-yt]'));
       card.dataset.hasPlayed = '1';
       card.classList.add('is-playing');
       const playBtn = card.querySelector('.hero-arc-play');
@@ -599,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const randStart = baseStart + Math.floor(Math.random() * 35);
       const iframe = document.createElement('iframe');
       iframe.dataset.arcYt = item.id;
-      iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=1&controls=0&start=${randStart}&end=${clipEnd}&loop=1&playlist=${item.id}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&fs=0&disablekb=1&origin=${encodeURIComponent(window.location.origin)}`;
+      iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=1&controls=0&cc_load_policy=0&start=${randStart}&end=${clipEnd}&loop=1&playlist=${item.id}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&fs=0&disablekb=1&origin=${encodeURIComponent(window.location.origin)}`;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
       iframe.tabIndex = -1;
       iframe.title = item.title;
@@ -609,11 +617,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!iframe.contentWindow) return;
           iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: item.id }), '*');
           iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+          disableYtCaptions(iframe);
           iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
         };
         kickPlay();
         setTimeout(kickPlay, 350);
         setTimeout(kickPlay, 900);
+        setTimeout(() => disableYtCaptions(iframe), 1800);
       });
       card.insertBefore(iframe, card.querySelector('.hero-arc-meta'));
     }
@@ -638,6 +648,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof e.data !== 'string' || !e.origin.includes('youtube.com')) return;
       try {
         const msg = JSON.parse(e.data);
+        if (msg.event === 'onReady' || msg.event === 'onApiChange') {
+          const card = cards.find(c => {
+            const ifr = c.querySelector('iframe[data-arc-yt]');
+            return ifr && ifr.contentWindow === e.source;
+          });
+          if (card) disableYtCaptions(card.querySelector('iframe[data-arc-yt]'));
+        }
         if (msg.event === 'onStateChange' || (msg.info && typeof msg.info.playerState === 'number')) {
           const state = msg.event === 'onStateChange' ? msg.info : msg.info.playerState;
           const card = cards.find(c => {
@@ -648,6 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
           card.dataset.ytState = String(state);
           clearTimeout(card._revealTimer);
           if (state === 1 && card.dataset.userPaused !== '1') {
+            disableYtCaptions(card.querySelector('iframe[data-arc-yt]'));
             // Wait until YouTube's top channel/title fade completes before showing video
             const waitMs = card.dataset.hasPlayed === '1' ? 1400 : 3800;
             card._revealTimer = setTimeout(() => revealCard(card), waitMs);
