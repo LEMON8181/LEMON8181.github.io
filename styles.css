@@ -972,21 +972,19 @@ body.theme-dark .hero-headline em {
 
 .about-bg-photo {
   position: absolute;
-  top: 0;
-  right: -4%;
-  bottom: 0;
-  width: 44%;
-  height: 100%;
+  top: -36%;
+  right: -2%;
+  width: 38%;
+  height: 172%;
   object-fit: cover;
-  object-position: center 44%;
-  filter: grayscale(100%) contrast(1.12) brightness(1.04);
+  object-position: right center;
+  filter: grayscale(100%) contrast(1.16) brightness(1.02);
   mix-blend-mode: normal;
-  opacity: 0.78;
-  transform: scale(1.42);
-  transform-origin: right center;
+  opacity: 0.85;
+  transform: none;
   border: 0;
-  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 62% 50%, #000000 30%, transparent 96%);
-  mask-image: radial-gradient(ellipse 78% 76% at 62% 50%, #000000 30%, transparent 96%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 38%, #000000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 38%, #000000 100%);
   pointer-events: none;
 }
 
