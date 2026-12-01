@@ -2070,6 +2070,8 @@ body.theme-dark .about-bg-dither {
 }
 
 .hero-arc-play {
+  position: relative;
+  z-index: 6;
   flex-shrink: 0;
   width: 26px;
   height: 26px;

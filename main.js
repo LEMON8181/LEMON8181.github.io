@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (state === 1) {
             // Only reveal AFTER YouTube's initial title/avatar/play UI fade-out completes
             card._revealTimer = setTimeout(() => revealCard(card), 2600);
-          } else {
+          } else if (card.dataset.userPaused !== '1') {
             // Never show paused/unstarted/buffering YouTube red play buttons or overlays
             card.classList.remove('is-playing');
             if (state === 2 || state === -1 || state === 5) {
@@ -706,6 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(layoutArc);
 
     arcTrack.addEventListener('pointerdown', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.hero-arc-play')) return;
       introSpinning = false;
       isDragging = true;
       moved = false;
@@ -756,10 +757,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (moved) return;
         let delta = ((i - target) % N + N) % N;
         if (delta > N / 2) delta -= N;
-        if (Math.abs(delta) >= 0.25) {
+        if (Math.abs(delta) >= 0.35) {
           target += delta;
         } else {
-          window.location.href = `work.html?video=${encodeURIComponent(ARC_ITEMS[i].id)}`;
+          window.location.href = `archive.html?video=${encodeURIComponent(ARC_ITEMS[i].id)}`;
         }
       });
     });
