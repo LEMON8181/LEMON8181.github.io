@@ -400,21 +400,72 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const briefForm = document.getElementById('commissionBriefForm');
-  if (briefForm) {
-    briefForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('clientName')?.value || '';
-      const email = document.getElementById('clientEmail')?.value || '';
-      const channel = document.getElementById('channelRef')?.value || '';
-      const disc = document.getElementById('commDiscipline')?.value || '';
-      const scope = document.getElementById('projectBrief')?.value || '';
+  const discSelect = document.getElementById('commDiscipline');
+  const customDiscWrap = document.getElementById('customDisciplineWrap');
+  const customDiscInput = document.getElementById('customDiscipline');
 
-      const subject = encodeURIComponent(`Project Inquiry (${disc}) — ${name}`);
-      const body = encodeURIComponent(`Name/Role: ${name}\nReply Email: ${email}\nChannel Reference: ${channel}\nDiscipline: ${disc}\n\nScope & Brief:\n${scope}`);
-      showToast('Opening email brief dispatch...');
-      setTimeout(() => {
+  if (discSelect && customDiscWrap && customDiscInput) {
+    discSelect.addEventListener('change', () => {
+      const isOther = discSelect.value === 'Other';
+      customDiscWrap.style.display = isOther ? 'block' : 'none';
+      customDiscInput.required = isOther;
+      if (isOther) customDiscInput.focus();
+    });
+  }
+
+  if (briefForm) {
+    briefForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName')?.value.trim() || '';
+      const email = document.getElementById('clientEmail')?.value.trim() || '';
+      const channel = document.getElementById('channelRef')?.value.trim() || 'Not provided';
+      let disc = discSelect?.value || '';
+      if (disc === 'Other' && customDiscInput?.value.trim()) {
+        disc = `Other: ${customDiscInput.value.trim()}`;
+      }
+      const scope = document.getElementById('projectBrief')?.value.trim() || '';
+      const submitBtn = document.getElementById('briefSubmitBtn');
+      const statusEl = document.getElementById('briefFormStatus');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/hussainsheikhsarfaraz@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            channel,
+            discipline: disc,
+            message: scope,
+            _subject: `Portfolio Inquiry (${disc}) — ${name}`,
+            _replyto: email,
+            _template: 'table'
+          })
+        });
+        if (!res.ok) throw new Error('FormSubmit error');
+        showToast('Inquiry sent to hussainsheikhsarfaraz@gmail.com');
+        if (statusEl) {
+          statusEl.textContent = 'Sent directly to hussainsheikhsarfaraz@gmail.com. Note: on very first submission, confirm the FormSubmit activation email in Gmail.';
+          statusEl.style.display = 'block';
+        }
+        briefForm.reset();
+        if (customDiscWrap) customDiscWrap.style.display = 'none';
+      } catch (_) {
+        const subject = encodeURIComponent(`Project Inquiry (${disc}) — ${name}`);
+        const body = encodeURIComponent(`Name/Role: ${name}\nReply Email: ${email}\nChannel Reference: ${channel}\nDiscipline: ${disc}\n\nScope & Brief:\n${scope}`);
+        showToast('Opening email client...');
         window.location.href = `mailto:hussainsheikhsarfaraz@gmail.com?subject=${subject}&body=${body}`;
-      }, 300);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Send Inquiry &rarr;';
+        }
+      }
     });
   }
 

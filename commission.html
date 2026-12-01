@@ -21,7 +21,7 @@
 </head>
 <body>
 
-  <a href="index.html" class="top-left-avatar" aria-label="Home — Sarfaraz Hussain" title="Back to Home">
+  <a href="index.html" class="top-left-avatar" aria-label="Home ï¿½ Sarfaraz Hussain" title="Back to Home">
     <img src="assets/avatar-48.jpg" alt="Sarfaraz Hussain" width="36" height="36" />
   </a>
 
@@ -82,11 +82,21 @@
           <div class="form-field">
             <label class="form-label" for="commDiscipline">Production Discipline</label>
             <select id="commDiscipline" class="form-select">
-              <option value="Venture / Founder YouTube">Venture Capital &amp; Founder Long-Form</option>
-              <option value="Investigative Documentary">Investigative Documentary Feature</option>
-              <option value="Monthly Channel Retainer">Full Channel Post-Production Retainer</option>
-              <option value="Commercial / Brand Film">Commercial Brand Film &amp; Color Grade</option>
+              <option value="Venture Capital &amp; Founder Long-Form">Venture Capital &amp; Founder Long-Form</option>
+              <option value="Executive Podcast &amp; Multi-Cam Edit">Executive Podcast &amp; Multi-Cam Edit</option>
+              <option value="Video Essay &amp; Kinetic Motion Graphics">Video Essay &amp; Kinetic Motion Graphics</option>
+              <option value="Investigative Documentary Feature">Investigative Documentary Feature</option>
+              <option value="Short-Form Reels &amp; Vertical Package">Short-Form Reels &amp; Vertical Package (9:16)</option>
+              <option value="Thumbnail Packaging &amp; Creative Direction">Thumbnail Packaging &amp; Creative Direction</option>
+              <option value="Full Channel Post-Production Retainer">Full Channel Post-Production Retainer</option>
+              <option value="Commercial Brand Film &amp; Color Grade">Commercial Brand Film &amp; Color Grade</option>
+              <option value="Other">Other (Specify below)</option>
             </select>
+          </div>
+
+          <div class="form-field" id="customDisciplineWrap" style="display: none;">
+            <label class="form-label" for="customDiscipline">Specify Discipline</label>
+            <input type="text" id="customDiscipline" class="form-input" placeholder="Write the exact service or format you need..." />
           </div>
 
           <div class="form-field">
@@ -94,7 +104,8 @@
             <textarea id="projectBrief" class="form-textarea" rows="4" placeholder="Target publishing cadence, raw footage specs, and desired retention goals..." required></textarea>
           </div>
 
-          <button type="submit" class="pill-cta-lg">Send Brief via Email &rarr;</button>
+          <button type="submit" id="briefSubmitBtn" class="pill-cta-lg">Send Inquiry &rarr;</button>
+          <p id="briefFormStatus" style="margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); display: none;"></p>
         </form>
       </div>
 
@@ -117,6 +128,8 @@
           <div class="form-label">Verified Profiles</div>
           <div class="client-badges-wrap" style="margin-top: 8px;">
             <a href="https://www.instagram.com/h.sarfaraz8181/" target="_blank" rel="noopener" class="client-badge">Instagram &nearr;</a>
+            <a href="https://x.com/h_sarfaraz8181" target="_blank" rel="noopener" class="client-badge">X (Twitter) &nearr;</a>
+            <a href="https://ytjobs.co/@h.sarfaraz8181" target="_blank" rel="noopener" class="client-badge">YTJobs &nearr;</a>
           </div>
         </div>
       </aside>
