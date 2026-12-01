@@ -928,12 +928,8 @@ body.theme-dark .hero-headline em {
   font-family: var(--serif);
   font-weight: 400;
   font-size: 24px;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-body.theme-dark .prop-title {
   color: var(--accent);
+  margin-bottom: 10px;
 }
 
 .prop-copy {
