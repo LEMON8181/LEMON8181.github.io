@@ -86,7 +86,7 @@
   --ink: #131e27;
   --muted: #4b5563;
   --line: #dfe4ea;
-  --accent: #046c4e;
+  --accent: #0d8a80;
   --gold: #78501c;
   --btn-bg: #131e27;
   --btn-ink: #ffffff;
@@ -105,7 +105,7 @@ html.theme-dark {
   --ink: #fafafa;
   --muted: #a1a1aa;
   --line: rgba(255, 255, 255, 0.1);
-  --accent: #38bdf8;
+  --accent: #0d8a80;
   --gold: #a1a1aa;
   --btn-bg: #fafafa;
   --btn-ink: #09090b;
@@ -2001,7 +2001,7 @@ body.theme-dark .about-bg-dither {
   background: linear-gradient(
     115deg,
     rgba(6, 17, 13, 0.16) 20%,
-    rgba(56, 189, 248, 0.24) 45%,
+    rgba(13, 138, 128, 0.22) 45%,
     rgba(255, 255, 255, 0.18) 55%,
     rgba(6, 17, 13, 0.16) 80%
   );
