@@ -508,8 +508,6 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'OcDTy2_e9n0', thumb: 'assets/thumbs/OcDTy2_e9n0.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'Nvidia $20B Groq Deal', notes: 'Sam Wellalage (@samwellalage) — Cold-open thesis & schematics.' },
       { id: '0UyqNETNJaU', thumb: 'assets/thumbs/0UyqNETNJaU.jpg', yt: true, clipStart: 4, clipEnd: 94, title: 'Tom Brady $30M FTX', notes: 'Gabriel Jarrosson (@lobstercap) — Financial essay.' },
       { id: 'magJJsIALrg', thumb: 'assets/thumbs/magJJsIALrg.jpg', yt: true, clipStart: 8, clipEnd: 98, title: 'AI Bottleneck: Hammerspace', notes: 'Sam Wellalage (@samwellalage) — Molly Presley interview.' },
-      { id: 'bKbHMOVCWlQ', thumb: 'assets/thumbs/bKbHMOVCWlQ.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'CTOs in FinTech & AI', notes: 'Sam Wellalage (@samwellalage) — Executive fintech dialogue.' },
-      { id: '0PfHACfVBAA', thumb: 'assets/thumbs/0PfHACfVBAA.jpg', yt: true, clipStart: 8, clipEnd: 98, title: 'Oliver Tonkin ($220B)', notes: 'Sam Wellalage (@samwellalage) — Fintech executive interview.' },
       { id: 'JPTWBRaNdR4', thumb: 'assets/thumbs/JPTWBRaNdR4.jpg', yt: true, clipStart: 5, clipEnd: 95, title: 'Will AI Kill SaaS? (YC)', notes: 'Gabriel Jarrosson (@lobstercap) — Dalton Caldwell YC analysis.' },
       { id: '4vWOjPGHUrE', thumb: 'assets/thumbs/4vWOjPGHUrE.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'Crusoe $30B AI Infra', notes: 'Gabriel Jarrosson (@lobstercap) — AI infrastructure essay.' }
     ];
@@ -545,6 +543,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!card) return;
       card.dataset.hasPlayed = '1';
       card.classList.add('is-playing');
+      const playBtn = card.querySelector('.hero-arc-play');
+      if (playBtn && card.dataset.userPaused !== '1') playBtn.innerHTML = '&#10074;&#10074;';
       if (introSpinning) {
         introSpinning = false;
         introSettling = true;
@@ -575,26 +575,27 @@ document.addEventListener('DOMContentLoaded', () => {
           iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
         };
         kickPlay();
-        setTimeout(kickPlay, 400);
-        setTimeout(kickPlay, 1100);
+        setTimeout(kickPlay, 350);
+        setTimeout(kickPlay, 900);
       });
       card.insertBefore(iframe, card.querySelector('.hero-arc-shimmer'));
     }
 
-    // Priority order: center first (0ms), immediate neighbors next (180ms), outer arc staggered cleanly
+    // Fast preload all 5 cards: center first (0ms), neighbors (90ms), outer pair (180ms)
     mountYtIframe(cards[startIdx], ARC_ITEMS[startIdx]);
     const leftIdx = (startIdx - 1 + N) % N;
     const rightIdx = (startIdx + 1) % N;
     setTimeout(() => {
       mountYtIframe(cards[rightIdx], ARC_ITEMS[rightIdx]);
       mountYtIframe(cards[leftIdx], ARC_ITEMS[leftIdx]);
+    }, 90);
+    setTimeout(() => {
+      ARC_ITEMS.forEach((item, i) => {
+        if (i !== startIdx && i !== leftIdx && i !== rightIdx) {
+          mountYtIframe(cards[i], item);
+        }
+      });
     }, 180);
-    let staggerStep = 0;
-    ARC_ITEMS.forEach((item, i) => {
-      if (i === startIdx || i === leftIdx || i === rightIdx) return;
-      staggerStep++;
-      setTimeout(() => mountYtIframe(cards[i], item), 520 + staggerStep * 150);
-    });
 
     window.addEventListener('message', (e) => {
       if (typeof e.data !== 'string' || !e.origin.includes('youtube.com')) return;
@@ -668,16 +669,10 @@ document.addEventListener('DOMContentLoaded', () => {
       cards.forEach((card, i) => {
         const iframe = card.querySelector('iframe[data-arc-yt]');
         if (!iframe) return;
-        let delta = ((i - centerIdx) % N + N) % N;
-        if (delta > N / 2) delta -= N;
-        if (Math.abs(delta) <= 1.2 && card.dataset.userPaused !== '1') {
+        if (card.dataset.userPaused !== '1') {
           sendYtCmd(iframe, 'playVideo');
-        } else if (Math.abs(delta) > 1.2) {
-          card.classList.remove('is-playing');
-          sendYtCmd(iframe, 'pauseVideo');
         }
         if (arcInView && i === centerIdx && !isMuted && masterVol > 0) {
-          sendYtCmd(iframe, 'playVideo');
           fadeAudioIn(iframe, masterVol);
         } else {
           clearInterval(iframe._fadeTimer);
@@ -816,20 +811,31 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    function advanceToNextReady(dir = 1) {
+      for (let step = 1; step <= N; step++) {
+        const cand = target + step * dir;
+        const idx = ((cand % N) + N) % N;
+        if (cards[idx].classList.contains('is-playing')) {
+          target = cand;
+          return;
+        }
+      }
+    }
+
     const prevBtn = document.getElementById('heroArcPrev');
     const nextBtn = document.getElementById('heroArcNext');
     if (prevBtn) prevBtn.addEventListener('click', () => { target -= 1; });
     if (nextBtn) nextBtn.addEventListener('click', () => { target += 1; });
 
     let autoTimer = setInterval(() => {
-      if (!introSpinning && !isDragging) target += 1;
+      if (!introSpinning && !isDragging) advanceToNextReady(1);
     }, 4500);
     const stage = document.getElementById('heroArcStage');
     if (stage) {
       stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
       stage.addEventListener('mouseleave', () => {
         clearInterval(autoTimer);
-        autoTimer = setInterval(() => { if (!introSpinning && !isDragging) target += 1; }, 4500);
+        autoTimer = setInterval(() => { if (!introSpinning && !isDragging) advanceToNextReady(1); }, 4500);
       });
     }
   }
