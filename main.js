@@ -284,6 +284,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderArchive();
+
+    const urlVideoId = new URLSearchParams(window.location.search).get('video');
+    if (urlVideoId) {
+      const matched = window.ARCHIVE_PROJECTS.find(p => p.id === urlVideoId);
+      if (matched) {
+        openVideoModal(
+          matched.id,
+          `${matched.idx} // ${matched.title}`,
+          matched.notes,
+          matched.aspect === 'vertical'
+        );
+      }
+    }
   }
 
   // 7. NLE CONSOLE INTERACTIVE ENGINE (For nle.html)
@@ -589,6 +602,14 @@ document.addEventListener('DOMContentLoaded', () => {
       cards.forEach((card, i) => {
         const iframe = card.querySelector('iframe[data-arc-yt]');
         if (!iframe) return;
+        let delta = ((i - centerIdx) % N + N) % N;
+        if (delta > N / 2) delta -= N;
+        if (Math.abs(delta) <= 1.2) {
+          sendYtCmd(iframe, 'playVideo');
+        } else {
+          card.classList.remove('is-playing');
+          sendYtCmd(iframe, 'pauseVideo');
+        }
         if (arcInView && i === centerIdx && !isMuted && masterVol > 0) {
           sendYtCmd(iframe, 'playVideo');
           fadeAudioIn(iframe, masterVol);
@@ -640,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const radius = isMobile ? 220 : 480;
       const stepRad = ((isMobile ? 28 : 24) * Math.PI) / 180;
       const centerIdx = ((Math.round(current) % N) + N) % N;
-      if (!introSpinning) syncAudioToCenter(centerIdx);
+      if (!introSpinning && !isDragging) syncAudioToCenter(centerIdx);
 
       cards.forEach((card, i) => {
         let delta = ((i - current) % N + N) % N;
@@ -688,12 +709,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     cards.forEach((card, i) => {
       card.addEventListener('click', (e) => {
-        if (moved) { e.stopPropagation(); return; }
+        e.preventDefault();
+        e.stopPropagation();
+        if (moved) return;
         let delta = ((i - target) % N + N) % N;
         if (delta > N / 2) delta -= N;
         if (Math.abs(delta) >= 0.25) {
-          e.stopPropagation();
           target += delta;
+        } else {
+          window.location.href = `work.html?video=${encodeURIComponent(ARC_ITEMS[i].id)}`;
         }
       });
     });

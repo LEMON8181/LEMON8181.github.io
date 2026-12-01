@@ -1986,11 +1986,12 @@ body.theme-dark .about-bg-dither {
 .hero-arc-card iframe {
   transform: scale(1.48);
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.12s ease;
 }
 
 .hero-arc-card.is-playing iframe {
   opacity: 1;
+  transition: opacity 0.55s ease;
 }
 
 .hero-arc-shimmer {
@@ -1999,14 +2000,14 @@ body.theme-dark .about-bg-dither {
   z-index: 1;
   background: linear-gradient(
     115deg,
-    rgba(6, 17, 13, 0.18) 20%,
-    rgba(56, 189, 248, 0.2) 45%,
-    rgba(255, 255, 255, 0.14) 55%,
-    rgba(6, 17, 13, 0.18) 80%
+    rgba(6, 17, 13, 0.16) 20%,
+    rgba(56, 189, 248, 0.24) 45%,
+    rgba(255, 255, 255, 0.18) 55%,
+    rgba(6, 17, 13, 0.16) 80%
   );
   background-size: 240% 240%;
-  opacity: 0;
-  animation: arcNanoShimmer 2.1s ease-in-out 2;
+  opacity: 1;
+  animation: arcNanoShimmer 2.0s ease-in-out infinite;
   transition: opacity 0.45s ease;
   pointer-events: none;
 }
@@ -2016,9 +2017,9 @@ body.theme-dark .about-bg-dither {
 }
 
 @keyframes arcNanoShimmer {
-  0% { opacity: 0.9; background-position: 100% 50%; }
-  50% { opacity: 0.9; background-position: 0% 50%; }
-  100% { opacity: 0; background-position: 100% 50%; }
+  0% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
 .hero-arc-card.is-vertical {
