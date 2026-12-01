@@ -443,64 +443,48 @@ document.addEventListener('DOMContentLoaded', () => {
     discSelect.addEventListener('change', () => {
       const isOther = discSelect.value === 'Other';
       customDiscWrap.style.display = isOther ? 'block' : 'none';
-      customDiscInput.required = isOther;
       if (isOther) customDiscInput.focus();
     });
   }
 
   if (briefForm) {
-    briefForm.addEventListener('submit', async (e) => {
+    briefForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('clientName')?.value.trim() || '';
       const email = document.getElementById('clientEmail')?.value.trim() || '';
-      const channel = document.getElementById('channelRef')?.value.trim() || 'Not provided';
+      const channel = document.getElementById('channelRef')?.value.trim() || '';
       let disc = discSelect?.value || '';
       if (disc === 'Other' && customDiscInput?.value.trim()) {
         disc = `Other: ${customDiscInput.value.trim()}`;
       }
       const scope = document.getElementById('projectBrief')?.value.trim() || '';
-      const submitBtn = document.getElementById('briefSubmitBtn');
-      const statusEl = document.getElementById('briefFormStatus');
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-      }
+      const subject = `Project Inquiry${disc ? ` (${disc})` : ''}${name ? ` — ${name}` : ''}`;
+      const bodyParts = [];
+      if (name) bodyParts.push(`Name & Role: ${name}`);
+      if (email) bodyParts.push(`Reply Email: ${email}`);
+      if (channel) bodyParts.push(`Channel / Reference: ${channel}`);
+      if (disc) bodyParts.push(`Production Discipline: ${disc}`);
+      if (scope) bodyParts.push(`\nScope, Volume & Timeline:\n${scope}`);
 
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/hussainsheikhsarfaraz@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            channel,
-            discipline: disc,
-            message: scope,
-            _subject: `Portfolio Inquiry (${disc}) — ${name}`,
-            _replyto: email,
-            _template: 'table'
-          })
-        });
-        if (!res.ok) throw new Error('FormSubmit error');
-        showToast('Inquiry sent to hussainsheikhsarfaraz@gmail.com');
-        if (statusEl) {
-          statusEl.textContent = 'Sent directly to hussainsheikhsarfaraz@gmail.com. Note: on very first submission, confirm the FormSubmit activation email in Gmail.';
-          statusEl.style.display = 'block';
-        }
-        briefForm.reset();
-        if (customDiscWrap) customDiscWrap.style.display = 'none';
-      } catch (_) {
-        const subject = encodeURIComponent(`Project Inquiry (${disc}) — ${name}`);
-        const body = encodeURIComponent(`Name/Role: ${name}\nReply Email: ${email}\nChannel Reference: ${channel}\nDiscipline: ${disc}\n\nScope & Brief:\n${scope}`);
-        showToast('Opening email client...');
-        window.location.href = `mailto:hussainsheikhsarfaraz@gmail.com?subject=${subject}&body=${body}`;
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Send Inquiry &rarr;';
-        }
-      }
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: 'hussainsheikhsarfaraz@gmail.com',
+        su: subject
+      });
+      if (bodyParts.length > 0) params.set('body', bodyParts.join('\n'));
+
+      const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`;
+      showToast('Opening Gmail to hussainsheikhsarfaraz@gmail.com');
+      const a = document.createElement('a');
+      a.href = gmailUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     });
   }
 

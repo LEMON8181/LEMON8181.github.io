@@ -1683,6 +1683,14 @@ body.theme-dark .about-bg-dither {
   border-color: var(--ink);
 }
 
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
+
 /* About Subpage */
 .about-split {
   display: grid;
