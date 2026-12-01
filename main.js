@@ -452,13 +452,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const arcTrack = document.getElementById('heroArcTrack');
   if (arcTrack) {
     const ARC_ITEMS = [
-      { id: 'OcDTy2_e9n0', thumb: 'assets/thumbs/OcDTy2_e9n0.jpg', yt: true, title: 'Nvidia $20B Groq Deal', notes: 'Sam Wellalage (@samwellalage) — Cold-open thesis & schematics.' },
-      { id: '0UyqNETNJaU', thumb: 'assets/thumbs/0UyqNETNJaU.jpg', yt: true, title: 'Tom Brady $30M FTX', notes: 'Gabriel Jarrosson (@lobstercap) — Financial essay.' },
-      { id: 'magJJsIALrg', thumb: 'assets/thumbs/magJJsIALrg.jpg', yt: true, title: 'AI Bottleneck: Hammerspace', notes: 'Sam Wellalage (@samwellalage) — Molly Presley interview.' },
-      { id: 'bKbHMOVCWlQ', thumb: 'assets/thumbs/bKbHMOVCWlQ.jpg', yt: true, title: 'CTOs in FinTech & AI', notes: 'Sam Wellalage (@samwellalage) — Executive fintech dialogue.' },
-      { id: '0PfHACfVBAA', thumb: 'assets/thumbs/0PfHACfVBAA.jpg', yt: true, title: 'Oliver Tonkin ($220B)', notes: 'Sam Wellalage (@samwellalage) — Fintech executive interview.' },
-      { id: 'JPTWBRaNdR4', thumb: 'assets/thumbs/JPTWBRaNdR4.jpg', yt: true, title: 'Will AI Kill SaaS? (YC)', notes: 'Gabriel Jarrosson (@lobstercap) — Dalton Caldwell YC analysis.' },
-      { id: '4vWOjPGHUrE', thumb: 'assets/thumbs/4vWOjPGHUrE.jpg', yt: true, title: 'Crusoe $30B AI Infra', notes: 'Gabriel Jarrosson (@lobstercap) — AI infrastructure essay.' }
+      { id: 'OcDTy2_e9n0', thumb: 'assets/thumbs/OcDTy2_e9n0.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'Nvidia $20B Groq Deal', notes: 'Sam Wellalage (@samwellalage) — Cold-open thesis & schematics.' },
+      { id: '0UyqNETNJaU', thumb: 'assets/thumbs/0UyqNETNJaU.jpg', yt: true, clipStart: 4, clipEnd: 94, title: 'Tom Brady $30M FTX', notes: 'Gabriel Jarrosson (@lobstercap) — Financial essay.' },
+      { id: 'magJJsIALrg', thumb: 'assets/thumbs/magJJsIALrg.jpg', yt: true, clipStart: 8, clipEnd: 98, title: 'AI Bottleneck: Hammerspace', notes: 'Sam Wellalage (@samwellalage) — Molly Presley interview.' },
+      { id: 'bKbHMOVCWlQ', thumb: 'assets/thumbs/bKbHMOVCWlQ.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'CTOs in FinTech & AI', notes: 'Sam Wellalage (@samwellalage) — Executive fintech dialogue.' },
+      { id: '0PfHACfVBAA', thumb: 'assets/thumbs/0PfHACfVBAA.jpg', yt: true, clipStart: 8, clipEnd: 98, title: 'Oliver Tonkin ($220B)', notes: 'Sam Wellalage (@samwellalage) — Fintech executive interview.' },
+      { id: 'JPTWBRaNdR4', thumb: 'assets/thumbs/JPTWBRaNdR4.jpg', yt: true, clipStart: 5, clipEnd: 95, title: 'Will AI Kill SaaS? (YC)', notes: 'Gabriel Jarrosson (@lobstercap) — Dalton Caldwell YC analysis.' },
+      { id: '4vWOjPGHUrE', thumb: 'assets/thumbs/4vWOjPGHUrE.jpg', yt: true, clipStart: 6, clipEnd: 96, title: 'Crusoe $30B AI Infra', notes: 'Gabriel Jarrosson (@lobstercap) — AI infrastructure essay.' }
     ];
 
     const startIdx = Math.floor(Math.random() * ARC_ITEMS.length);
@@ -504,10 +504,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function mountYtIframe(card, item) {
       if (!item.yt || card.querySelector('iframe[data-arc-yt]')) return;
-      const randStart = Math.floor(Math.random() * 75) + 5;
+      const baseStart = item.clipStart ?? 5;
+      const clipEnd = item.clipEnd ?? (baseStart + 90);
+      const randStart = baseStart + Math.floor(Math.random() * 35);
       const iframe = document.createElement('iframe');
       iframe.dataset.arcYt = item.id;
-      iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=1&controls=0&start=${randStart}&end=90&loop=1&playlist=${item.id}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&fs=0&disablekb=1&origin=${encodeURIComponent(window.location.origin)}`;
+      iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=1&controls=0&start=${randStart}&end=${clipEnd}&loop=1&playlist=${item.id}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&fs=0&disablekb=1&origin=${encodeURIComponent(window.location.origin)}`;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
       iframe.tabIndex = -1;
       iframe.title = item.title;
@@ -572,7 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     let isMuted = false;
-    let masterVol = 30;
+    let masterVol = 70;
     let arcInView = true;
     const muteBtn = document.getElementById('heroArcMute');
     const volSlider = document.getElementById('heroArcVol');
@@ -582,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
       iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
     }
 
-    function fadeAudioIn(iframe, targetVol, durationMs = 1100) {
+    function fadeAudioIn(iframe, targetVol, durationMs = 1300) {
       if (!iframe) return;
       clearInterval(iframe._fadeTimer);
       sendYtCmd(iframe, 'setVolume', [0]);
