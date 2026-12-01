@@ -977,26 +977,26 @@ body.theme-dark .prop-title {
 .about-bg-photo {
   position: absolute;
   top: 0;
-  right: -2%;
+  right: 0;
   bottom: 0;
-  width: 52%;
+  width: 42%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
-  filter: grayscale(100%) invert(1) contrast(1.3);
-  mix-blend-mode: multiply;
-  opacity: 0.24;
-  transform: perspective(1000px) rotateY(-4deg) scale(1.66);
+  object-position: center 48%;
+  filter: grayscale(100%) contrast(1.15) brightness(1.02);
+  mix-blend-mode: normal;
+  opacity: 0.86;
+  transform: perspective(1000px) rotateY(-4deg) scale(1.42);
   transform-origin: right center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 40%, #000000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000000 40%, #000000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 32%, #000000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 32%, #000000 100%);
   pointer-events: none;
 }
 
 body.theme-dark .about-bg-photo {
   mix-blend-mode: normal;
-  opacity: 0.62;
-  filter: grayscale(100%) contrast(1.5) brightness(0.85);
+  opacity: 0.72;
+  filter: grayscale(100%) contrast(1.42) brightness(0.88);
 }
 
 .about-bg-dither {
@@ -1004,8 +1004,8 @@ body.theme-dark .about-bg-photo {
   inset: 0;
   z-index: 1;
   background-image:
-    radial-gradient(rgba(19, 30, 39, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg) 0%, rgba(255, 255, 255, 0.85) 42%, rgba(255, 255, 255, 0) 100%);
+    radial-gradient(rgba(19, 30, 39, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 52%, rgba(255, 255, 255, 0.35) 74%, rgba(255, 255, 255, 0.04) 100%);
   background-size: 2px 2px, 100% 100%;
   pointer-events: none;
 }
@@ -1013,7 +1013,7 @@ body.theme-dark .about-bg-photo {
 body.theme-dark .about-bg-dither {
   background-image:
     radial-gradient(rgba(11, 11, 12, 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg) 0%, rgba(11, 11, 12, 0.88) 44%, rgba(11, 11, 12, 0.22) 100%);
+    linear-gradient(90deg, var(--bg) 0%, var(--bg) 52%, rgba(9, 9, 11, 0.42) 74%, rgba(9, 9, 11, 0.08) 100%);
   background-size: 2px 2px, 100% 100%;
 }
 
