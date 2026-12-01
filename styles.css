@@ -1956,6 +1956,7 @@ body.theme-dark .about-bg-dither {
   height: 162px;
   aspect-ratio: 16 / 9;
   border-radius: 12px;
+  clip-path: inset(0 round 12px);
   overflow: hidden;
   border: 1px solid var(--line);
   background: #06110d;
@@ -1978,42 +1979,19 @@ body.theme-dark .about-bg-dither {
 }
 
 .hero-arc-card iframe {
-  transform: none;
+  right: auto;
+  bottom: auto;
+  width: 200%;
+  height: 200%;
+  transform: scale(0.5);
+  transform-origin: 0 0;
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.14s ease;
 }
 
 .hero-arc-card.is-playing iframe {
   opacity: 1;
-  transition: opacity 0.55s ease;
-}
-
-.hero-arc-shimmer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    115deg,
-    rgba(6, 17, 13, 0.16) 20%,
-    rgba(37, 99, 235, 0.22) 45%,
-    rgba(255, 255, 255, 0.18) 55%,
-    rgba(6, 17, 13, 0.16) 80%
-  );
-  background-size: 240% 240%;
-  opacity: 1;
-  animation: arcNanoShimmer 2.0s ease-in-out infinite;
   transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-.hero-arc-card.is-playing .hero-arc-shimmer {
-  opacity: 0;
-}
-
-@keyframes arcNanoShimmer {
-  0% { background-position: 100% 50%; }
-  50% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
 }
 
 .hero-arc-card.is-vertical {
@@ -2023,7 +2001,8 @@ body.theme-dark .about-bg-dither {
 }
 
 .hero-arc-card.is-vertical iframe {
-  transform: scale(1.08);
+  transform: scale(0.54);
+  transform-origin: 0 0;
 }
 
 .hero-arc-card.is-crop-tight img {
@@ -2034,8 +2013,18 @@ body.theme-dark .about-bg-dither {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(6, 17, 13, 0.86) 100%);
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 62%, rgba(6, 17, 13, 0.78) 100%);
   pointer-events: none;
+}
+
+.hero-arc-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  background: transparent;
+  cursor: pointer;
 }
 
 .hero-arc-meta {
@@ -2043,7 +2032,7 @@ body.theme-dark .about-bg-dither {
   left: 12px;
   right: 12px;
   bottom: 10px;
-  z-index: 2;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;

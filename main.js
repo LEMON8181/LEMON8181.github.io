@@ -316,7 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderArchive();
 
-    const urlVideoId = new URLSearchParams(window.location.search).get('video');
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlVideoId = urlParams.get('video');
     if (urlVideoId) {
       const matched = window.ARCHIVE_PROJECTS.find(p => p.id === urlVideoId);
       if (matched) {
@@ -328,6 +329,9 @@ document.addEventListener('DOMContentLoaded', () => {
           matched.notes,
           matched.aspect === 'vertical'
         );
+      } else {
+        const fallbackTitle = urlParams.get('title') || '70MM-ARCHIVE // FEATURED REEL';
+        openVideoModal(urlVideoId, fallbackTitle, '', false);
       }
     }
   }
@@ -547,10 +551,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     arcTrack.innerHTML = ARC_ITEMS.map((item, i) => {
       const cls = `hero-arc-card${item.aspect === 'vertical' ? ' is-vertical' : ''}${item.cropTight ? ' is-crop-tight' : ''}`;
+      const href = `archive.html?video=${encodeURIComponent(item.id)}&title=${encodeURIComponent(item.title)}`;
       return `
       <div class="${cls}" data-arc-idx="${i}" data-video-src="${item.id}" data-video-title="${item.title}" data-video-notes="${item.notes}" data-video-aspect="${item.aspect || 'horizontal'}">
         <img src="${item.thumb}" alt="${item.title}" width="360" height="270" decoding="async" />
-        <div class="hero-arc-shimmer" aria-hidden="true"></div>
+        <a class="hero-arc-link" href="${href}" aria-label="Open ${item.title} in 70mm-Archive"></a>
         <div class="hero-arc-meta">
           <span class="hero-arc-title">${item.title}</span>
           <button type="button" class="hero-arc-play" aria-label="Play or Pause ${item.title}" title="Play / Pause">&#10074;&#10074;</button>
@@ -567,15 +572,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let startX = 0;
     let dragStartTarget = 0;
     let moved = false;
+    let lastDragEndedAt = 0;
     let introSpinning = true;
     let introSettling = false;
 
     function revealCard(card) {
-      if (!card) return;
+      if (!card || card.dataset.userPaused === '1' || card.dataset.ytState !== '1') return;
       card.dataset.hasPlayed = '1';
       card.classList.add('is-playing');
       const playBtn = card.querySelector('.hero-arc-play');
-      if (playBtn && card.dataset.userPaused !== '1') playBtn.innerHTML = '&#10074;&#10074;';
+      if (playBtn) playBtn.innerHTML = '&#10074;&#10074;';
       if (introSpinning) {
         introSpinning = false;
         introSettling = true;
@@ -609,7 +615,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(kickPlay, 350);
         setTimeout(kickPlay, 900);
       });
-      card.insertBefore(iframe, card.querySelector('.hero-arc-shimmer'));
+      card.insertBefore(iframe, card.querySelector('.hero-arc-meta'));
     }
 
     // Fast preload all 5 cards: center first (0ms), neighbors (90ms), outer pair (180ms)
@@ -639,14 +645,16 @@ document.addEventListener('DOMContentLoaded', () => {
             return ifr && ifr.contentWindow === e.source;
           });
           if (!card) return;
+          card.dataset.ytState = String(state);
           clearTimeout(card._revealTimer);
-          if (state === 1) {
-            // Only reveal AFTER YouTube's initial title/avatar/play UI fade-out completes
-            card._revealTimer = setTimeout(() => revealCard(card), 2600);
-          } else if (card.dataset.userPaused !== '1') {
-            // Never show paused/unstarted/buffering YouTube red play buttons or overlays
+          if (state === 1 && card.dataset.userPaused !== '1') {
+            // Wait until YouTube's top channel/title fade completes before showing video
+            const waitMs = card.dataset.hasPlayed === '1' ? 1400 : 3800;
+            card._revealTimer = setTimeout(() => revealCard(card), waitMs);
+          } else {
+            // Never display paused, buffering, cued, or ended YouTube UI overlays
             card.classList.remove('is-playing');
-            if (state === 2 || state === -1 || state === 5) {
+            if (card.dataset.userPaused !== '1' && (state === 2 || state === -1 || state === 5)) {
               const ifr = card.querySelector('iframe[data-arc-yt]');
               if (ifr && ifr.contentWindow) {
                 ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
@@ -700,7 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cards.forEach((card, i) => {
         const iframe = card.querySelector('iframe[data-arc-yt]');
         if (!iframe) return;
-        if (card.dataset.userPaused !== '1') {
+        if (card.dataset.userPaused !== '1' && card.dataset.ytState !== '1') {
           sendYtCmd(iframe, 'playVideo');
         }
         if (arcInView && i === centerIdx && !isMuted && masterVol > 0) {
@@ -789,10 +797,9 @@ document.addEventListener('DOMContentLoaded', () => {
       moved = false;
       startX = e.clientX;
       dragStartTarget = target;
-      arcTrack.setPointerCapture(e.pointerId);
     });
 
-    arcTrack.addEventListener('pointermove', (e) => {
+    window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const dx = e.clientX - startX;
       if (Math.abs(dx) > 6) moved = true;
@@ -802,10 +809,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const endDrag = () => {
       if (!isDragging) return;
       isDragging = false;
+      if (moved) lastDragEndedAt = performance.now();
       target = Math.round(target);
     };
-    arcTrack.addEventListener('pointerup', endDrag);
-    arcTrack.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     cards.forEach((card, i) => {
       const cardPlayBtn = card.querySelector('.hero-arc-play');
@@ -815,30 +823,41 @@ document.addEventListener('DOMContentLoaded', () => {
           e.stopPropagation();
           const iframe = card.querySelector('iframe[data-arc-yt]');
           const paused = card.dataset.userPaused === '1';
+          clearTimeout(card._revealTimer);
           if (paused) {
             card.dataset.userPaused = '0';
             cardPlayBtn.innerHTML = '&#10074;&#10074;';
             if (iframe) sendYtCmd(iframe, 'playVideo');
           } else {
             card.dataset.userPaused = '1';
+            card.classList.remove('is-playing');
             cardPlayBtn.innerHTML = '&#9654;';
             if (iframe) sendYtCmd(iframe, 'pauseVideo');
           }
         });
       }
 
+      const arcLink = card.querySelector('.hero-arc-link');
+      if (arcLink) {
+        arcLink.addEventListener('click', (e) => {
+          if (moved || performance.now() - lastDragEndedAt < 250) {
+            e.preventDefault();
+          }
+        });
+      }
+
       card.addEventListener('click', (e) => {
         if (e.target && e.target.closest && e.target.closest('.hero-arc-play')) return;
+        if (e.target && e.target.closest && e.target.closest('.hero-arc-link')) {
+          if (moved || performance.now() - lastDragEndedAt < 250) {
+            e.preventDefault();
+          }
+          return;
+        }
         e.preventDefault();
         e.stopPropagation();
-        if (moved) return;
-        let delta = ((i - target) % N + N) % N;
-        if (delta > N / 2) delta -= N;
-        if (Math.abs(delta) >= 0.35) {
-          target += delta;
-        } else {
-          window.location.href = `archive.html?video=${encodeURIComponent(ARC_ITEMS[i].id)}`;
-        }
+        if (moved || performance.now() - lastDragEndedAt < 250) return;
+        window.location.href = `archive.html?video=${encodeURIComponent(ARC_ITEMS[i].id)}&title=${encodeURIComponent(ARC_ITEMS[i].title)}`;
       });
     });
 
