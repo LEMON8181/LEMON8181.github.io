@@ -1,0 +1,13 @@
+{
+  "name": "sarfaraz-portfolio",
+  "version": "1.0.0",
+  "description": "Custom modern video editor portfolio for Sarfaraz Hussain",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js"
+  },
+  "keywords": ["portfolio", "video-editor", "motion-graphics", "creative-director"],
+  "author": "Sarfaraz Hussain",
+  "license": "MIT"
+}

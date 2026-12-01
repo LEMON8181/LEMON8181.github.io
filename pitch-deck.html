@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarfaraz Hussain — Client Pitch Deck 2026</title>
+  <!-- Self-Hosted Editorial Typography: Instrument Serif + Inter + IBM Plex Mono -->
+  <link rel="preload" href="assets/fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="styles.min.css" as="style" />
+  <style>
+    :root {
+      --bg: #06110d;
+      --soft: #091812;
+      --card: #0c1f17;
+      --ink: #f0ede6;
+      --muted: #8ea39a;
+      --line: rgba(240, 237, 230, 0.14);
+      --accent: #52ffa8;
+      --accent-dim: rgba(82, 255, 168, 0.12);
+      --gold: #e5a93c;
+      --gold-dim: rgba(229, 169, 60, 0.14);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #030907;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(82, 255, 168, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(229, 169, 60, 0.04) 0%, transparent 38%);
+      position: relative;
+      overflow: hidden;
+      padding: 0.52in 0.65in 0.48in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Subtle architectural grid border */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0.24in;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    /* Header Bar */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.16in;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 2;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 9.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .slide-brand {
+      font-family: var(--mono);
+      font-size: 9pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.14in;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-num {
+      color: var(--ink);
+    }
+
+    /* Body container */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.22in 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1.serif-hero {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 52pt;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    h2.serif-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 34pt;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 0.14in;
+    }
+
+    em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .gold-em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .lead-copy {
+      font-size: 12.5pt;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 7.4in;
+    }
+
+    /* SLIDE 1: COVER */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 0.5in;
+      align-items: center;
+    }
+
+    .cover-meta-row {
+      display: flex;
+      gap: 0.28in;
+      margin-top: 0.28in;
+      padding-top: 0.2in;
+      border-top: 1px solid var(--line);
+    }
+
+    .cover-stat-val {
+      font-family: var(--serif);
+      font-size: 24pt;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .cover-stat-lbl {
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .cover-portrait-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 0.16in;
+      border-radius: 6px;
+    }
+
+    .cover-portrait-card img {
+      width: 100%;
+      height: 3.7in;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .cover-portrait-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.12in;
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(82, 255, 168, 0.3);
+    }
+
+    .pill-badge.gold {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-color: rgba(229, 169, 60, 0.35);
+    }
+
+    /* SLIDE 2: WHO WE ARE & KPI */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+      margin: 0.22in 0;
+    }
+
+    .kpi-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.22in 0.2in;
+    }
+
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 32pt;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .kpi-lbl {
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 9.5pt;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .stack-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.18in 0.22in;
+    }
+
+    .stack-item-title {
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stack-item-desc {
+      font-size: 9.5pt;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* SLIDE 3: OPERATING MODEL */
+    .model-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.24in;
+      margin-top: 0.2in;
+    }
+
+    .model-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.28in 0.24in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 3.35in;
+    }
+
+    .model-idx {
+      font-family: var(--mono);
+      font-size: 10pt;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.12in;
+    }
+
+    .model-title {
+      font-family: var(--serif);
+      font-size: 22pt;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.12in;
+    }
+
+    .model-copy {
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .model-bullets {
+      list-style: none;
+      margin-top: 0.16in;
+      padding-top: 0.12in;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* SLIDE 4: ROSTER */
+    .roster-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.2in;
+      margin-top: 0.16in;
+    }
+
+    .roster-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.2in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .roster-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.1in;
+    }
+
+    .roster-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .roster-name {
+      font-weight: 600;
+      font-size: 11pt;
+      color: var(--ink);
+    }
+
+    .roster-handle {
+      font-family: var(--mono);
+      font-size: 8pt;
+      color: var(--accent);
+    }
+
+    .roster-desc {
+      font-size: 9.5pt;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 0.1in;
+    }
+
+    .roster-metric {
+      font-family: var(--mono);
+      font-size: 8pt;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* SLIDE 5: CASE STUDIES */
+    .case-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.22in;
+      margin-top: 0.14in;
+    }
+
+    .case-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-thumb {
+      width: 100%;
+      height: 1.85in;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-content {
+      padding: 0.18in;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .case-kicker {
+      font-family: var(--mono);
+      font-size: 8pt;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .case-title {
+      font-family: var(--serif);
+      font-size: 16.5pt;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .case-copy {
+      font-size: 9.5pt;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .case-metrics-bar {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      color: var(--gold);
+    }
+
+    /* SLIDE 6: CORE PACKAGES */
+    .pkg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.22in;
+      margin-top: 0.12in;
+    }
+
+    .pkg-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.24in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .pkg-card.featured {
+      background: var(--card);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 28px rgba(82, 255, 168, 0.07);
+    }
+
+    .pkg-tier {
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pkg-name {
+      font-family: var(--serif);
+      font-size: 21pt;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pkg-price {
+      font-family: var(--serif);
+      font-size: 32pt;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .pkg-card:not(.featured) .pkg-price {
+      color: var(--ink);
+    }
+
+    .pkg-cadence {
+      font-family: var(--mono);
+      font-size: 9pt;
+      color: var(--muted);
+    }
+
+    .pkg-ideal {
+      font-size: 9.5pt;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .pkg-list {
+      list-style: none;
+      font-size: 9.5pt;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .pkg-list li {
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .pkg-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .pkg-sla {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* SLIDE 7: ADD-ONS TABLE */
+    .addon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.14in;
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .addon-table th, .addon-table td {
+      padding: 0.14in 0.18in;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .addon-table th {
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--card);
+    }
+
+    .addon-table td {
+      font-size: 10pt;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .addon-table td.muted {
+      color: var(--muted);
+      font-size: 9.5pt;
+    }
+
+    .addon-table td.price-col {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* SLIDE 8: WORKFLOW */
+    .flow-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+      margin-top: 0.24in;
+    }
+
+    .flow-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.24in 0.2in;
+      position: relative;
+    }
+
+    .flow-step {
+      font-family: var(--mono);
+      font-size: 9pt;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .flow-title {
+      font-family: var(--serif);
+      font-size: 19pt;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .flow-copy {
+      font-size: 9.5pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .flow-time {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      color: var(--gold);
+    }
+
+    /* SLIDE 9: TERMS & GUARANTEE */
+    .terms-grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0.28in;
+      margin-top: 0.14in;
+    }
+
+    .terms-box {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.26in;
+    }
+
+    .terms-item {
+      padding: 0.1in 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .terms-item:last-child {
+      border-bottom: none;
+    }
+
+    .terms-key {
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .terms-val {
+      font-size: 10pt;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .pilot-box {
+      background: var(--card);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      padding: 0.28in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* SLIDE 10: CONTACT / CTA */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 0.4in;
+      align-items: center;
+    }
+
+    .contact-card {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.28in;
+    }
+
+    .contact-row {
+      padding: 0.12in 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-lbl {
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-val {
+      font-size: 12.5pt;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .contact-val.accent {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SLIDE 01: COVER
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>CLIENT PITCH DECK 2026 // Q1–Q2 ROSTER OPEN</span></div>
+      <div class="slide-brand">SARFARAZ HUSSAIN · POST-PRODUCTION DIRECTOR</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="cover-grid">
+        <div>
+          <span class="pill-badge" style="margin-bottom: 0.18in;">verified</span>
+          <h1 class="serif-hero">
+            Post-production direction for <em>VCs, founders</em> &amp; flagship channels.
+          </h1>
+          <p class="lead-copy" style="margin-top: 0.2in;">
+            Intentional pacing, custom motion schematics, and cinema-grade color built around human curiosity—not generic transition templates.
+          </p>
+
+          <div class="cover-meta-row">
+            <div>
+              <div class="cover-stat-val">17.94M+</div>
+              <div class="cover-stat-lbl">Audited Views</div>
+            </div>
+            <div>
+              <div class="cover-stat-val">317+</div>
+              <div class="cover-stat-lbl">Shipped Films</div>
+            </div>
+            <div>
+              <div class="cover-stat-val">208M+</div>
+              <div class="cover-stat-lbl">Network Scale</div>
+            </div>
+            <div>
+              <div class="cover-stat-val">10/10</div>
+              <div class="cover-stat-lbl">Client Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-portrait-card">
+          <img src="assets/avatar.jpg" alt="Sarfaraz Hussain" />
+          <div class="cover-portrait-caption">
+            <span>SARFARAZ HUSSAIN</span>
+            <span>BHAKTAPUR &amp; GLOBAL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>HUSSAINSHEIKHSARFARAZ@GMAIL.COM · +977 9749357338</span>
+      <span class="slide-num">01 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 02: WHO WE ARE & AUDITED SCALE
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>01 // IDENTITY &amp; AUDITED TELEMETRY</span></div>
+      <div class="slide-brand">SARFARAZ HUSSAIN · POST-PRODUCTION</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">
+        &ldquo;More interested in making people <em>feel something</em> than just making things look good.&rdquo;
+      </h2>
+      <p class="lead-copy">
+        Operating between Bhaktapur &amp; Kathmandu for Silicon Valley VCs, technical founders, and flagship digital networks globally. Every cut is engineered for retention, narrative clarity, and institutional authority.
+      </p>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-val">17.94M+</div>
+          <div class="kpi-lbl">Audited Views</div>
+          <div class="kpi-sub">Independently verified across Client Roster &amp; Featured portfolios.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">317+</div>
+          <div class="kpi-lbl">Productions</div>
+          <div class="kpi-sub">Long-form essays, VC podcasts, documentaries &amp; commercials.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">5.34×</div>
+          <div class="kpi-lbl">View Velocity</div>
+          <div class="kpi-sub">Outperforming baseline channel view-per-subscriber benchmarks.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">10/10</div>
+          <div class="kpi-lbl">Client Rating</div>
+          <div class="kpi-sub">Zero missed deadlines across multi-year retainer partnerships.</div>
+        </div>
+      </div>
+
+      <div class="stack-bar">
+        <div>
+          <div class="stack-item-title">Editorial Bench</div>
+          <div class="stack-item-desc">Premiere Pro · J-cut dialogue pacing &amp; multi-cam sync</div>
+        </div>
+        <div>
+          <div class="stack-item-title">Motion &amp; Schematics</div>
+          <div class="stack-item-desc">After Effects · 2D/3D charts, UI callouts &amp; archival reveals</div>
+        </div>
+        <div>
+          <div class="stack-item-title">Color Pipeline</div>
+          <div class="stack-item-desc">DaVinci Resolve · Wide Gamut &amp; Kodak 2383 print emulation</div>
+        </div>
+        <div>
+          <div class="stack-item-title">Broadcast Audio</div>
+          <div class="stack-item-desc">-14 LUFS loudness · iZotope RX cleanups &amp; sub-bass SFX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>VERIFIED across global platforms</span>
+      <span class="slide-num">02 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 03: OPERATING MODEL
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>02 // OPERATING MODEL</span></div>
+      <div class="slide-brand">WHY CHANNELS RETAIN US</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">A sharper <em>editorial model</em> built for retention.</h2>
+      <p class="lead-copy">
+        Most agencies hand your raw footage to junior assemblers using recycled template packs. We run a director-led post-production bench calibrated for high-trust audiences.
+      </p>
+
+      <div class="model-grid-3">
+        <div class="model-card">
+          <div>
+            <div class="model-idx">01 // NARRATIVE GRAVITY</div>
+            <h3 class="model-title">Hook &amp; Pacing Architecture</h3>
+            <p class="model-copy">
+              Every film opens with immediate curiosity tension—pulling the sharpest thesis quote forward, eliminating dead air, and pacing visual reveals to hold viewers past minute 15.
+            </p>
+          </div>
+          <ul class="model-bullets">
+            <li>• 1.8s–8s cold-open thesis hooks</li>
+            <li>• -48dB silence drops &amp; vocal J-cuts</li>
+            <li>• Multi-act investigative structuring</li>
+          </ul>
+        </div>
+
+        <div class="model-card">
+          <div>
+            <div class="model-idx">02 // TECHNICAL MASTERY</div>
+            <h3 class="model-title">Cinema Finish &amp; Schematics</h3>
+            <p class="model-copy">
+              Complex AI, semiconductor, and capital-market concepts are translated into clean animated diagrams, paired with DaVinci Wide Gamut color and broadcast audio.
+            </p>
+          </div>
+          <ul class="model-bullets">
+            <li>• Custom After Effects data &amp; chip graphics</li>
+            <li>• DaVinci Wide Gamut / Kodak 2383 grade</li>
+            <li>• -14 LUFS dialogue-first mastering</li>
+          </ul>
+        </div>
+
+        <div class="model-card">
+          <div>
+            <div class="model-idx">03 // EMBEDDED VELOCITY</div>
+            <h3 class="model-title">Direct Partner Bandwidth</h3>
+            <p class="model-copy">
+              You work directly with the post-production director—never through layers of account managers. We cap active retainers to guarantee 48–72 hour turnaround velocity.
+            </p>
+          </div>
+          <ul class="model-bullets">
+            <li>• Max 3–4 active retainers per quarter</li>
+            <li>• Direct Slack / WhatsApp comms (UTC +5:45)</li>
+            <li>• Frame-accurate review &amp; 4K delivery</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>NARRATIVE GRAVITY · TECHNICAL MASTERY · EMBEDDED VELOCITY</span>
+      <span class="slide-num">03 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 04: FLAGSHIP ROSTER
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>03 // COLLABORATING NETWORKS</span></div>
+      <div class="slide-brand">208M+ CUMULATIVE CHANNEL SCALE</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">Trusted by <em>flagship channels</em> &amp; Silicon Valley VCs.</h2>
+
+      <div class="roster-grid-6">
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/lobster.jpg" alt="Gabriel Jarrosson" class="roster-avatar" />
+              <div>
+                <div class="roster-name">Gabriel Jarrosson</div>
+                <div class="roster-handle">@lobstercap · Lobster Capital</div>
+              </div>
+            </div>
+            <p class="roster-desc">YC partner dialogues, AI infrastructure essays, and high-velocity financial breakdowns for Managing Partner Gabriel Jarrosson.</p>
+          </div>
+          <div class="roster-metric">20.5K SUBS · 2.24M VIEWS · VC &amp; AI</div>
+        </div>
+
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/samwellalage.jpg" alt="Sam Wellalage" class="roster-avatar" />
+              <div>
+                <div class="roster-name">Sam Wellalage</div>
+                <div class="roster-handle">@samwellalage</div>
+              </div>
+            </div>
+            <p class="roster-desc">High-retention semiconductor &amp; fintech executive interviews unpacking Nvidia, Groq ($20B thesis), and $220B founder journeys.</p>
+          </div>
+          <div class="roster-metric">24.3K SUBS · 108K+ TOP FILM</div>
+        </div>
+
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/tnc.jpg" alt="The Nepali Comment" class="roster-avatar" />
+              <div>
+                <div class="roster-name">The Nepali Comment</div>
+                <div class="roster-handle">@thenepalicomment</div>
+              </div>
+            </div>
+            <p class="roster-desc">Investigative geopolitical journalism powered by archival news montage, redaction graphics, and disciplined multi-act pacing.</p>
+          </div>
+          <div class="roster-metric">448K SUBS · 79.85M VIEWS · 228K+ EP</div>
+        </div>
+
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/gurubaa.jpg" alt="Gurubaa" class="roster-avatar" />
+              <div>
+                <div class="roster-name">Gurubaa</div>
+                <div class="roster-handle">@gurubaa</div>
+              </div>
+            </div>
+            <p class="roster-desc">Long-form educational podcast architecture across philosophy, NEPSE investing, and media history on Nepal&rsquo;s largest ed channel.</p>
+          </div>
+          <div class="roster-metric">1.09M SUBS · 208.28M VIEWS</div>
+        </div>
+
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/sharedurbar.jpg" alt="Share Durbar" class="roster-avatar" />
+              <div>
+                <div class="roster-name">Share Durbar</div>
+                <div class="roster-handle">@sharedurbar</div>
+              </div>
+            </div>
+            <p class="roster-desc">Capital market deep-dives transforming 60-minute financial dialogues into sharp episodes with animated candlestick callouts.</p>
+          </div>
+          <div class="roster-metric">125K SUBS · 8.46M VIEWS · 8.46M+ VIEWS</div>
+        </div>
+
+        <div class="roster-card">
+          <div>
+            <div class="roster-head">
+              <img src="assets/logos/thlmusic.jpg" alt="THL Music" class="roster-avatar" />
+              <div>
+                <div class="roster-name">THL Music</div>
+                <div class="roster-handle">@thl-music</div>
+              </div>
+            </div>
+            <p class="roster-desc">5-camera live rock concerts and cultural heritage documentaries across 49+ client-verified episodes with warm 16mm color curves.</p>
+          </div>
+          <div class="roster-metric">5.55M VIEWS · 49+ EPS · 10/10 REVIEW</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>PLUS COMMERCIAL WORK FOR SHIKHAR PLY, KRISON STORE, GAMESHOP NEPAL &amp; KIOCH</span>
+      <span class="slide-num">04 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 05: CASE STUDIES
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>04 // REAL NUMBERS FROM REAL PRODUCTIONS</span></div>
+      <div class="slide-brand">PROVEN RETENTION &amp; REACH</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">Selected <em>Case Studies</em>.</h2>
+
+      <div class="case-grid-3">
+        <article class="case-card">
+          <img src="assets/thumbs/OcDTy2_e9n0.jpg" alt="Nvidia Spent $20B on Groq" class="case-thumb" />
+          <div class="case-content">
+            <div>
+              <div class="case-kicker">SAM WELLALAGE · VC &amp; HARDWARE</div>
+              <h3 class="case-title">Nvidia Spent $20B on Groq—Here&rsquo;s Why</h3>
+              <p class="case-copy">
+                Re-engineered cold-open thesis hook paired with custom 3D chip latency schematics and kinetic typography calibrated for technical audiences.
+              </p>
+            </div>
+            <div class="case-metrics-bar">
+              <span>108K+ VIEWS</span>
+              <span>4.4× SUB RATIO</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <img src="assets/thumbs/wgj4K_KBaT0.jpg" alt="The Nepali Comment Investigation" class="case-thumb" />
+          <div class="case-content">
+            <div>
+              <div class="case-kicker">THE NEPALI COMMENT · INVESTIGATIVE DOC</div>
+              <h3 class="case-title">Sahakari Case: Forensic Breakdown</h3>
+              <p class="case-copy">
+                Sustained viewer lock across full investigative acts using -48dB silence drops, courtroom audio teasers, and rapid archival document slams.
+              </p>
+            </div>
+            <div class="case-metrics-bar">
+              <span>228K+ VIEWS</span>
+              <span>448K CHANNEL SUBS</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <img src="assets/thumbs/0UyqNETNJaU.jpg" alt="How Tom Brady Lost $30M On FTX" class="case-thumb" />
+          <div class="case-content">
+            <div>
+              <div class="case-kicker">GABRIEL JARROSSON · LOBSTER CAPITAL</div>
+              <h3 class="case-title">How Tom Brady Lost $30M On FTX</h3>
+              <p class="case-copy">
+                High-velocity financial essay weaving courtroom exhibits, kinetic headlines, and bass-riser transitions for Silicon Valley LPs and founders.
+              </p>
+            </div>
+            <div class="case-metrics-bar">
+              <span>FEATURED</span>
+              <span>4K DWG GRADE</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>FULL ARCHIVE &amp; NLE TIMELINE INSPECTOR AVAILABLE ON PORTFOLIO</span>
+      <span class="slide-num">05 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 06: CORE SERVICE PACKAGES (USD TIERS)
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>05 // CORE PACKAGES &amp; INVESTMENT</span></div>
+      <div class="slide-brand">TRANSPARENT USD TIERS</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">Choose your <em>production tier</em>.</h2>
+
+      <div class="pkg-grid-3">
+        <!-- TIER 1 -->
+        <div class="pkg-card">
+          <div>
+            <div class="pkg-tier">TIER 01 // SINGLE PRODUCTION</div>
+            <div class="pkg-name">Flagship Single Cut</div>
+            <div class="pkg-price-row">
+              <span class="pkg-price">$850</span>
+              <span class="pkg-cadence">/ episode (up to 25 min)</span>
+            </div>
+            <div class="pkg-ideal">Ideal for: Founders testing a flagship essay, keynote, or high-stakes VC interview.</div>
+            <ul class="pkg-list">
+              <li>Cold-open hook &amp; narrative structuring</li>
+              <li>Custom After Effects motion &amp; lower-thirds</li>
+              <li>DaVinci Wide Gamut color grade</li>
+              <li>Broadcast -14 LUFS audio &amp; SFX mix</li>
+              <li>2 structured revision rounds included</li>
+            </ul>
+          </div>
+          <div class="pkg-sla">TURNAROUND: 72H – 5 BUSINESS DAYS</div>
+        </div>
+
+        <!-- TIER 2 (FEATURED) -->
+        <div class="pkg-card featured">
+          <div>
+            <div class="pkg-tier" style="color: var(--accent);">TIER 02 // MOST POPULAR</div>
+            <div class="pkg-name">Growth Channel Retainer</div>
+            <div class="pkg-price-row">
+              <span class="pkg-price">$2,800</span>
+              <span class="pkg-cadence">/ month</span>
+            </div>
+            <div class="pkg-ideal">Ideal for: Weekly YouTube podcasts, VC funds &amp; founder-led media engines.</div>
+            <ul class="pkg-list">
+              <li><strong>4× Long-form episodes</strong> (up to 30 min each)</li>
+              <li><strong>6× Vertical 9:16 Reels / Shorts</strong> with kinetic captions</li>
+              <li><strong>4× Custom Thumbnail</strong> concepts &amp; A/B variants</li>
+              <li>Dedicated Slack / WhatsApp &amp; Frame.io pipeline</li>
+              <li>Priority scheduling &amp; 2 revision rounds per cut</li>
+            </ul>
+          </div>
+          <div class="pkg-sla" style="color: var(--accent);">PRIORITY TURNAROUND: 48–72 HOURS</div>
+        </div>
+
+        <!-- TIER 3 -->
+        <div class="pkg-card">
+          <div>
+            <div class="pkg-tier" style="color: var(--gold);">TIER 03 // FULL-STACK PARTNER</div>
+            <div class="pkg-name">Venture &amp; Studio Partner</div>
+            <div class="pkg-price-row">
+              <span class="pkg-price">$4,800</span>
+              <span class="pkg-cadence">/ month</span>
+            </div>
+            <div class="pkg-ideal">Ideal for: High-volume media brands, investigative series &amp; multi-channel studios.</div>
+            <ul class="pkg-list">
+              <li><strong>8× Long-form films</strong> or bi-weekly deep-dive docs</li>
+              <li><strong>12–16× Vertical 9:16 Reels / Shorts</strong></li>
+              <li>Custom 2D/3D schematics &amp; archival B-roll sourcing</li>
+              <li>Full thumbnail suite + monthly retention audit</li>
+              <li>Dedicated director bandwidth &amp; source stems</li>
+            </ul>
+          </div>
+          <div class="pkg-sla" style="color: var(--gold);">DEDICATED SLA: 48-HOUR TURNAROUND</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ALL PACKAGES INCLUDE 4K MASTER DELIVERY &amp; DEDICATED FRAME.IO REVIEW</span>
+      <span class="slide-num">06 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 07: SPECIALIZED & ADD-ON MODULES
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>06 // SPECIALIZED &amp; À LA CARTE MODULES</span></div>
+      <div class="slide-brand">CUSTOM SCOPE ADD-ONS</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">Specialized <em>productions &amp; add-ons</em>.</h2>
+      <p class="lead-copy">
+        Need a standalone investigative documentary, a commercial launch film, or a short-form sprint? Add any module below or bundle into a custom quarterly scope.
+      </p>
+
+      <table class="addon-table">
+        <thead>
+          <tr>
+            <th>Module / Deliverable</th>
+            <th>Scope &amp; Craft Included</th>
+            <th>Turnaround</th>
+            <th>Investment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Investigative Documentary Feature</strong></td>
+            <td class="muted">30–60 min multi-act film · archival sourcing, redaction graphics, map animations &amp; score mix</td>
+            <td class="muted">7–10 Days</td>
+            <td class="price-col">From $1,600</td>
+          </tr>
+          <tr>
+            <td><strong>Commercial / Brand Launch Film</strong></td>
+            <td class="muted">60–90 sec flagship brand spot · DaVinci film emulation, sound design &amp; motion titles</td>
+            <td class="muted">4–5 Days</td>
+            <td class="price-col">$1,200</td>
+          </tr>
+          <tr>
+            <td><strong>Vertical Reels &amp; Shorts Sprint (10×)</strong></td>
+            <td class="muted">10× 9:16 cuts (IG / YT Shorts / LinkedIn) · hook reframing, kinetic captions &amp; SFX</td>
+            <td class="muted">4–5 Days</td>
+            <td class="price-col">$750 / pack</td>
+          </tr>
+          <tr>
+            <td><strong>Custom YouTube Thumbnail Suite</strong></td>
+            <td class="muted">High-CTR composition, lighting sculpt &amp; 2× A/B title-test variants per episode</td>
+            <td class="muted">24–48 Hours</td>
+            <td class="price-col">$120 / ea ($400 / 4)</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Cam Podcast Sync (4+ Cams)</strong></td>
+            <td class="muted">Full multi-angle switching, color matching across bodies &amp; dual-lav mastering</td>
+            <td class="muted">Included / Add-on</td>
+            <td class="price-col">+$200 / ep</td>
+          </tr>
+          <tr>
+            <td><strong>24-Hour Express Turnaround</strong></td>
+            <td class="muted">Overnight priority bench allocation for breaking news, launches &amp; time-sensitive drops</td>
+            <td class="muted">24 Hours</td>
+            <td class="price-col">+30% Priority Fee</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-foot">
+      <span>CUSTOM ENTERPRISE &amp; MULTI-CHANNEL RETAINERS AVAILABLE ON REQUEST</span>
+      <span class="slide-num">07 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 08: PRODUCTION WORKFLOW
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>07 // WORKFLOW &amp; TURNAROUND</span></div>
+      <div class="slide-brand">FRICTIONLESS 4-STEP PIPELINE</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">From raw footage to <em>published flagship</em>.</h2>
+      <p class="lead-copy">
+        Zero bloated meetings. Drop your raw files, share your thesis or outline, and let our bench handle structure, motion, color, and mix.
+      </p>
+
+      <div class="flow-grid-4">
+        <div class="flow-card">
+          <div class="flow-step">STEP 01</div>
+          <h3 class="flow-title">Ingest &amp; Brief</h3>
+          <p class="flow-copy">
+            Upload raw camera cards, audio stems, and brand guidelines to our shared Google Drive or Frame.io workspace with target retention notes.
+          </p>
+          <div class="flow-time">DAY 0 · KICKOFF</div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-step">STEP 02</div>
+          <h3 class="flow-title">Story &amp; Hook Lock</h3>
+          <p class="flow-copy">
+            We build the cold-open hook, tighten dialogue pacing, and lock the narrative spine with clean J-cuts before layering heavy graphics.
+          </p>
+          <div class="flow-time">24–48 HOURS</div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-step">STEP 03</div>
+          <h3 class="flow-title">Motion, Grade &amp; Mix</h3>
+          <p class="flow-copy">
+            Custom After Effects schematics, archival overlays, DaVinci Wide Gamut color finish, and -14 LUFS broadcast audio mastering.
+          </p>
+          <div class="flow-time">48–72 HOURS</div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-step">STEP 04</div>
+          <h3 class="flow-title">Review &amp; Master</h3>
+          <p class="flow-copy">
+            Frame-accurate feedback via Frame.io, rapid polish round, and final 4K YouTube master + 9:16 vertical cutdowns delivered ready to publish.
+          </p>
+          <div class="flow-time">FINAL DELIVERY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>ASYNCHRONOUSLY BUILT FOR US, UK, EU &amp; APAC TIMEZONES (UTC +5:45)</span>
+      <span class="slide-num">08 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 09: ENGAGEMENT TERMS & PILOT OFFER
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>08 // TERMS &amp; RISK-FREE PILOT</span></div>
+      <div class="slide-brand">CLEAR PARTNERSHIP TERMS</div>
+    </div>
+
+    <div class="slide-body">
+      <h2 class="serif-title">Built for <em>long-term trust</em>.</h2>
+
+      <div class="terms-grid-2">
+        <div class="terms-box">
+          <div class="terms-item">
+            <div class="terms-key">Selective Capacity</div>
+            <div class="terms-val">We cap active retainers at 3–4 strategic partners per quarter so every episode receives director-level attention.</div>
+          </div>
+          <div class="terms-item">
+            <div class="terms-key">Payment Structure</div>
+            <div class="terms-val">Single Projects: 50% deposit to lock dates, 50% on final master approval. Monthly Retainers: 100% billed at start of each cycle.</div>
+          </div>
+          <div class="terms-item">
+            <div class="terms-key">Revisions &amp; Ownership</div>
+            <div class="terms-val">2 structured revision rounds included per deliverable. You own 100% of final 4K masters; project files available on request.</div>
+          </div>
+          <div class="terms-item">
+            <div class="terms-key">Global Payments</div>
+            <div class="terms-val">Accepted in USD via Wise, Wire Transfer, Payoneer, or international card invoicing.</div>
+          </div>
+        </div>
+
+        <div class="pilot-box">
+          <div>
+            <span class="pill-badge gold" style="margin-bottom: 0.14in;">RECOMMENDED FIRST STEP</span>
+            <h3 class="serif-title" style="font-size: 26pt; margin-bottom: 10px;">
+              The Flagship <span class="gold-em">Pilot</span> Guarantee
+            </h3>
+            <p class="lead-copy" style="font-size: 10.5pt;">
+              Not ready to lock a quarterly retainer sight unseen? Start with a single <strong>Flagship Episode Pilot ($850)</strong>.
+            </p>
+            <p class="lead-copy" style="font-size: 10.5pt; margin-top: 10px;">
+              Test our hook engineering, motion schematics, and communication speed on a real episode. If you upgrade to a Growth or Studio Retainer within 14 days, <strong style="color: var(--ink);">100% of the pilot fee is credited toward Month 1.</strong>
+            </p>
+          </div>
+          <div style="padding-top: 0.14in; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 8.5pt; color: var(--gold);">
+            ZERO LONG-TERM LOCK-IN · CANCEL OR PAUSE WITH 14 DAYS NOTICE
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>TRANSPARENT INVOICING · NO HIDDEN AGENCY OVERHEAD</span>
+      <span class="slide-num">09 / 10</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SLIDE 10: NEXT STEPS & CONTACT
+       ===================================================================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <div class="kicker"><span class="dot"></span><span>09 // NEXT STEPS</span></div>
+      <div class="slide-brand">Q1 / Q2 2026 BOOKINGS OPEN</div>
+    </div>
+
+    <div class="slide-body">
+      <div class="cta-grid">
+        <div>
+          <span class="pill-badge" style="margin-bottom: 0.18in;">LET&rsquo;S BUILD YOUR FLAGSHIP</span>
+          <h1 class="serif-hero" style="font-size: 46pt;">
+            Ready to craft your next <em>flagship production?</em>
+          </h1>
+          <p class="lead-copy" style="margin-top: 0.18in;">
+            Send your channel link, target publishing cadence, and raw footage specs. We&rsquo;ll reply within 24 hours with a tailored scope and timeline.
+          </p>
+          <div style="margin-top: 0.24in; font-family: var(--mono); font-size: 9pt; color: var(--gold); letter-spacing: 0.08em;">
+            MON–SAT · BHAKTAPUR &amp; KATHMANDU, NEPAL (UTC +5:45)
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="contact-lbl">Direct Email</div>
+            <div class="contact-val accent">hussainsheikhsarfaraz@gmail.com</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-lbl">WhatsApp &amp; Voice</div>
+            <div class="contact-val">+977 9749357338</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-lbl">Client Roster (17.94M+ Audited)</div>
+            <div class="contact-val">Client Roster.co/@h.sarfaraz8181</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-lbl">Featured Portfolio</div>
+            <div class="contact-val">Featured.com/@h_sarfaraz8181</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-lbl">Instagram</div>
+            <div class="contact-val">@h.sarfaraz8181</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>© 2026 SARFARAZ HUSSAIN · CLIENT PITCH DECK</span>
+      <span class="slide-num">10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+    <rect width="100" height="100" rx="20" fill="#0C1016"/>
+    <circle cx="50" cy="46" r="22" stroke="#8C909E" stroke-width="2" fill="none"/>
+    <polygon points="50,28 55,46 50,42 45,46" fill="#E5482E"/>
+    <polygon points="50,64 55,46 50,50 45,46" fill="#F2F0EA"/>
+    <text x="50" y="86" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="800" font-size="7.5" fill="#F2F0EA" letter-spacing="1">NEPAL BRIEFING</text>
+  </svg>

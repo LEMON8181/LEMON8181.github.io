@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLE Lab & Sequence Inspector — Sarfaraz Hussain</title>
+  <meta name="description" content="Forensic NLE timeline deconstruction showing retention pacing, J-cuts, foley drops, and color pipelines across 7 production disciplines." />
+  <!-- Self-Hosted Editorial Typography: Instrument Serif + Inter + IBM Plex Mono -->
+  <link rel="preload" href="assets/fonts/instrument-serif-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="styles.min.css" as="style" />
+    <link rel="icon" href="assets/avatar.jpg" type="image/jpeg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sarfaraz Hussain — Video Editor &amp; Post-Production Auteur" />
+  <meta property="og:description" content="Crafting world class video content for VCs, founders, and flagship digital channels. 17.94M+ audited views." />
+  <meta property="og:image" content="assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.min.css" />
+</head>
+<body>
+
+  <a href="index.html" class="top-left-avatar" aria-label="Home � Sarfaraz Hussain" title="Back to Home">
+    <img src="assets/avatar-48.jpg" alt="Sarfaraz Hussain" width="36" height="36" />
+  </a>
+
+  <div class="rope-switch-wrap" id="ropeSwitchWrap" title="Pull chain to switch Light / Dark theme">
+    <svg class="rope-switch-svg" width="72" height="110" viewBox="0 0 72 110" aria-hidden="true">
+      <path id="ropePath" d="M 36 0 Q 36 29 36 58" class="rope-cord" />
+      <g id="ropeBeads"></g>
+      <g id="ropeKnob" transform="translate(36, 58)" class="rope-knob-group">
+        <path d="M -3.2 0 C -3.6 5 -3.6 9 -5.2 12 L 5.2 12 C 3.6 9 3.6 5 3.2 0 Z" class="rope-knob" />
+      </g>
+    </svg>
+    <button type="button" class="rope-hit-btn" id="themeToggleBtn" aria-label="Pull chain to toggle theme"></button>
+  </div>
+
+  <nav class="vertical-rail-nav" aria-label="Site Navigator">
+    <a href="index.html" class="rail-link">Home</a>
+    <a href="archive.html" class="rail-link">Archive</a>
+    <a href="nle.html" class="rail-link active">NLE Lab</a>
+    <a href="roster.html" class="rail-link">Roster</a>
+    <a href="about.html" class="rail-link">About</a>
+    <a href="commission.html" class="rail-link">Start Project</a>
+  </nav>
+
+  <div class="page-frame">
+
+
+    <main>
+
+    
+    <section class="subpage-header">
+      <div class="kicker-label"><span class="status-dot"></span><span>POST-PRODUCTION ANATOMY // 7 DISCIPLINES</span></div>
+      <h1 class="subpage-title">NLE Sequence <em>Deconstruction</em>.</h1>
+      <p class="subpage-desc">
+        Inspect how 17.94M+ overall views across platforms are engineered inside the timeline. Switch verified Client Roster &amp; Featured case studies below and click any clip block to view timecodes and color science specs.
+      </p>
+    </section>
+
+    <section class="nle-section">
+      <div class="nle-cases-bar">
+        <button type="button" class="filter-pill-btn active" data-case="tnc">The Nepali Comment</button>
+        <button type="button" class="filter-pill-btn" data-case="lobster">Gabriel Jarrosson (@lobstercap)</button>
+        <button type="button" class="filter-pill-btn" data-case="gurubaa">Gurubaa (@gurubaa)</button>
+        <button type="button" class="filter-pill-btn" data-case="saugat">Digital Saugat &amp; Prabin</button>
+        <button type="button" class="filter-pill-btn" data-case="music">THL Music (@thl-music)</button>
+        <button type="button" class="filter-pill-btn" data-case="fintech">Share Durbar (Fintech)</button>
+        <button type="button" class="filter-pill-btn" data-case="social">Social Reels (IG &amp; FB)</button>
+      </div>
+
+      <div class="nle-layout">
+        <div>
+          <div class="timeline-box">
+            <div class="kicker-label" style="margin-bottom: 14px;">6-TRACK SEQUENCE SCHEMATIC (CLICK ANY CLIP TO INSPECT)</div>
+            <div id="nleTimelineTracks"></div>
+          </div>
+
+          <div class="timeline-box" style="margin-top: 20px; background: var(--bg);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px;">
+              <span class="kicker-label" style="margin-bottom: 0;">CLIP INSPECTOR</span>
+              <span class="ledger-pill" id="hudTrackBadge" style="margin-top: 0;">V1 // A-ROLL</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 13px; margin-bottom: 12px;">
+              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">CLIP:</span> <strong id="hudClipName">&mdash;</strong></div>
+              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">IN/OUT:</span> <span id="hudTimecodes" style="font-family: var(--mono); font-size: 12px;">&mdash;</span></div>
+              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">TRANSITION:</span> <span id="hudTransition">&mdash;</span></div>
+              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">COLOR / GRADE:</span> <span id="hudColor">&mdash;</span></div>
+            </div>
+            <p id="hudEditorialNotes" style="font-size: 13px; color: var(--muted); line-height: 1.55;"></p>
+          </div>
+        </div>
+
+        <aside class="nle-inspector-panel">
+          <div class="kicker-label" style="margin-bottom: 10px;">DIRECTOR NOTES</div>
+          <h2 id="nleTitle" style="font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; margin-bottom: 14px;">&mdash;</h2>
+          <p id="nleNotes" style="font-size: 14px; color: var(--muted); line-height: 1.6;"></p>
+
+          <div class="nle-kpi-row">
+            <div class="nle-kpi-box"><div class="nle-kpi-val" id="nleKpi1">&mdash;</div><div class="nle-kpi-lbl" id="nleKpi1Label">&mdash;</div></div>
+            <div class="nle-kpi-box"><div class="nle-kpi-val" id="nleKpi2">&mdash;</div><div class="nle-kpi-lbl" id="nleKpi2Label">&mdash;</div></div>
+            <div class="nle-kpi-box"><div class="nle-kpi-val" id="nleKpi3">&mdash;</div><div class="nle-kpi-lbl" id="nleKpi3Label">&mdash;</div></div>
+            <div class="nle-kpi-box"><div class="nle-kpi-val" id="nleKpi4">&mdash;</div><div class="nle-kpi-lbl" id="nleKpi4Label">&mdash;</div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    </main>
+
+  
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-top">
+        <div class="footer-brand">Sarfaraz Hussain</div>
+        <p class="footer-tagline">
+          Post-production direction for founders, VCs, and flagship digital channels.
+          Planning bandwidth with a select roster per quarter.
+        </p>
+        <div class="footer-links">
+          <a href="archive.html">Archive</a>
+          <a href="nle.html">NLE Lab</a>
+          <a href="roster.html">Roster</a>
+          <a href="about.html">About</a>
+          <a href="commission.html" class="hiring-accent">Start a Project</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <button type="button" class="email-pill copy-email-trigger" title="Click to copy direct email">
+          <span>&#9993;</span>
+          <span>hussainsheikhsarfaraz@gmail.com</span>
+        </button>
+
+        <div class="copyright-note">
+          &copy; 2026 SARFARAZ HUSSAIN &bull; BHAKTAPUR &amp; KATHMANDU, NEPAL
+        </div>
+
+        <div class="social-circles">
+          <a href="https://www.instagram.com/h.sarfaraz8181/" target="_blank" rel="noopener" class="social-circle" title="Instagram">IG</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="video-modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="video-modal-box" id="videoModalBox">
+      <div class="modal-bar">
+        <span id="modalTitle">PRODUCTION SCREENING</span>
+        <button type="button" id="modalCloseBtn" style="color: #ffffff;">CLOSE [ESC &times;]</button>
+      </div>
+      <div class="modal-stage">
+        <iframe id="modalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="modalVideo" controls playsinline style="display: none;"></video>
+        <img id="modalImage" alt="" style="display: none; width: 100%; height: 100%; object-fit: contain; background: #000;" />
+      </div>
+      <div class="modal-notes" id="modalNotes"></div>
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copyToast">Copied to clipboard</div>
+
+  <script src="nle-data.min.js" defer></script>
+  <script src="main.min.js" defer></script>
+</body>
+</html>
