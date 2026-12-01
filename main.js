@@ -5,6 +5,37 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. HOME / INTRO RESET ON RELOAD
+  const isHomePage = !!document.querySelector('.hero-section#top');
+  if (isHomePage) {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    const navEntry = window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation')[0];
+    const isReload = navEntry ? navEntry.type === 'reload' : (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
+
+    const scrollHomeToTop = () => {
+      if (isReload && window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (_) {
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll('.vertical-rail-nav .rail-link[data-section]').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('data-section') === 'top');
+      });
+    };
+
+    if (isReload || !window.location.hash) {
+      scrollHomeToTop();
+      window.addEventListener('load', () => {
+        if (isReload || !window.location.hash) scrollHomeToTop();
+      }, { once: true });
+    }
+  }
+
   // 1. THEME TOGGLE (Crisp Paper Light <-> Miragraph Pine Dark)
   const themeBtn = document.getElementById('themeToggleBtn');
   const savedTheme = localStorage.getItem('sh_portfolio_theme');

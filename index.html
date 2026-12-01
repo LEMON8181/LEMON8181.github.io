@@ -25,6 +25,21 @@
   <meta property="og:description" content="Crafting world class video content for VCs, founders, and flagship digital channels. 17.94M+ audited views." />
   <meta property="og:image" content="assets/avatar.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    (function () {
+      try {
+        var nav = window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation')[0];
+        var isReload = nav ? nav.type === 'reload' : (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
+        if (isReload && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.min.css" />
 </head>
 <body>
