@@ -86,7 +86,7 @@
   --ink: #131e27;
   --muted: #4b5563;
   --line: #dfe4ea;
-  --accent: #ca8a04;
+  --accent: #2563eb;
   --gold: #78501c;
   --btn-bg: #131e27;
   --btn-ink: #ffffff;
@@ -105,7 +105,7 @@ html.theme-dark {
   --ink: #fafafa;
   --muted: #a1a1aa;
   --line: rgba(255, 255, 255, 0.1);
-  --accent: #ca8a04;
+  --accent: #2563eb;
   --gold: #a1a1aa;
   --btn-bg: #fafafa;
   --btn-ink: #09090b;
@@ -977,19 +977,20 @@ body.theme-dark .prop-title {
 .about-bg-photo {
   position: absolute;
   top: 0;
-  right: 0;
+  right: -3%;
   bottom: 0;
-  width: 42%;
+  width: 46%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 44%;
   filter: grayscale(100%) contrast(1.15) brightness(1.02);
   mix-blend-mode: normal;
-  opacity: 0.86;
-  transform: perspective(1000px) rotateY(-4deg) scale(1.42);
+  opacity: 0.88;
+  transform: scale(1.48);
   transform-origin: right center;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 32%, #000000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000000 32%, #000000 100%);
+  border: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 36%, #000000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 36%, #000000 100%);
   pointer-events: none;
 }
 
@@ -1944,7 +1945,7 @@ body.theme-dark .about-bg-dither {
 
 .hero-arc-track {
   position: relative;
-  height: 235px;
+  height: 205px;
   transform-style: preserve-3d;
   display: flex;
   align-items: center;
@@ -1958,9 +1959,9 @@ body.theme-dark .about-bg-dither {
 
 .hero-arc-card {
   position: absolute;
-  width: 260px;
-  height: 195px;
-  aspect-ratio: 4 / 3;
+  width: 288px;
+  height: 162px;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -1984,7 +1985,7 @@ body.theme-dark .about-bg-dither {
 }
 
 .hero-arc-card iframe {
-  transform: scale(1.48);
+  transform: none;
   opacity: 0;
   transition: opacity 0.12s ease;
 }
@@ -2001,7 +2002,7 @@ body.theme-dark .about-bg-dither {
   background: linear-gradient(
     115deg,
     rgba(6, 17, 13, 0.16) 20%,
-    rgba(202, 138, 4, 0.22) 45%,
+    rgba(37, 99, 235, 0.22) 45%,
     rgba(255, 255, 255, 0.18) 55%,
     rgba(6, 17, 13, 0.16) 80%
   );
@@ -2164,11 +2165,11 @@ body.theme-dark .about-bg-dither {
 
 @media (max-width: 640px) {
   .hero-arc-track {
-    height: 180px;
+    height: 155px;
   }
   .hero-arc-card {
-    width: 210px;
-    height: 158px;
+    width: 224px;
+    height: 126px;
   }
   .hero-arc-card.is-vertical {
     width: 140px;
