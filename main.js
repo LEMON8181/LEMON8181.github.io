@@ -495,21 +495,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const iframe = document.createElement('iframe');
       iframe.dataset.arcYt = item.id;
       iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&mute=1&controls=0&start=${randStart}&end=90&loop=1&playlist=${item.id}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&fs=0&disablekb=1&origin=${encodeURIComponent(window.location.origin)}`;
-      iframe.allow = 'autoplay; encrypted-media';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
       iframe.tabIndex = -1;
       iframe.title = item.title;
       iframe.addEventListener('load', () => {
         card.dataset.loaded = '1';
-        const pingListen = () => {
-          if (iframe.contentWindow) {
-            iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: item.id }), '*');
-          }
+        const kickPlay = () => {
+          if (!iframe.contentWindow) return;
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: item.id }), '*');
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
         };
-        pingListen();
-        setTimeout(pingListen, 350);
-        // Hard safety reveal so audio never plays behind a hidden iframe
-        clearTimeout(card._fallbackTimer);
-        card._fallbackTimer = setTimeout(() => revealCard(card), 2200);
+        kickPlay();
+        setTimeout(kickPlay, 400);
+        setTimeout(kickPlay, 1100);
       });
       card.insertBefore(iframe, card.querySelector('.hero-arc-shimmer'));
     }
@@ -542,10 +541,18 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!card) return;
           clearTimeout(card._revealTimer);
           if (state === 1) {
-            clearTimeout(card._fallbackTimer);
-            card._revealTimer = setTimeout(() => revealCard(card), 1600);
-          } else if ((state === 2 || state === 0) && !card.dataset.hasPlayed) {
+            // Only reveal AFTER YouTube's initial title/avatar/play UI fade-out completes
+            card._revealTimer = setTimeout(() => revealCard(card), 2600);
+          } else {
+            // Never show paused/unstarted/buffering YouTube red play buttons or overlays
             card.classList.remove('is-playing');
+            if (state === 2 || state === -1 || state === 5) {
+              const ifr = card.querySelector('iframe[data-arc-yt]');
+              if (ifr && ifr.contentWindow) {
+                ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), '*');
+                ifr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+              }
+            }
           }
         }
       } catch (_) {}
@@ -583,7 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const iframe = card.querySelector('iframe[data-arc-yt]');
         if (!iframe) return;
         if (arcInView && i === centerIdx && !isMuted && masterVol > 0) {
-          if (card.dataset.loaded === '1') card.classList.add('is-playing');
+          sendYtCmd(iframe, 'playVideo');
           fadeAudioIn(iframe, masterVol);
         } else {
           clearInterval(iframe._fadeTimer);
