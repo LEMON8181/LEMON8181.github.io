@@ -1,5 +1,41 @@
 window.ARCHIVE_PROJECTS = [
   {
+    "idx": "00a",
+    "id": "dXmijVJOAxc",
+    "title": "Cultural Dance Edit I",
+    "channel": "Sarfaraz Hussain",
+    "format": "YouTube Short / 9:16",
+    "telemetry": "9:16 // CULTURAL EDIT",
+    "cat": "commercial",
+    "aspect": "vertical",
+    "thumb": "https://i.ytimg.com/vi/dXmijVJOAxc/hqdefault.jpg",
+    "notes": "Rhythmic cultural dance edit cut for vertical 9:16 presentation."
+  },
+  {
+    "idx": "00b",
+    "id": "qMeo1I8Vs2k",
+    "title": "Cultural Dance Edit II",
+    "channel": "Sarfaraz Hussain",
+    "format": "YouTube Short / 9:16",
+    "telemetry": "9:16 // CULTURAL EDIT",
+    "cat": "commercial",
+    "aspect": "vertical",
+    "thumb": "https://i.ytimg.com/vi/qMeo1I8Vs2k/hqdefault.jpg",
+    "notes": "Rhythmic cultural dance edit cut for vertical 9:16 presentation."
+  },
+  {
+    "idx": "00c",
+    "id": "RSNKBq8k4DI",
+    "title": "Cultural Dance Edit III",
+    "channel": "Sarfaraz Hussain",
+    "format": "YouTube Short / 9:16",
+    "telemetry": "9:16 // CULTURAL EDIT",
+    "cat": "commercial",
+    "aspect": "vertical",
+    "thumb": "https://i.ytimg.com/vi/RSNKBq8k4DI/hqdefault.jpg",
+    "notes": "Rhythmic cultural dance edit cut for vertical 9:16 presentation."
+  },
+  {
     "idx": "01",
     "id": "wgj4K_KBaT0",
     "title": "Rabi Lamichhane: Clean Chit or Guilty in Sahakari Case?",
