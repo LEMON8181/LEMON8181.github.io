@@ -1,4 +1,20 @@
 window.NLE_CASE_STUDIES = {
+  nepal8thwonder: {
+    title: "'Nepal' 8th wonder of the world (@nepal8thwonder) — Travel & Heritage Documentary",
+    notes: "Cinematic 4K travel and cultural heritage storytelling across Nepal's hidden regions, balancing ambient natural soundscapes, rhythmic drone reveals, and documentary pacing.",
+    kpi1: "4K", kpi1Label: "Delivery Master",
+    kpi2: "DWG", kpi2Label: "Color Pipeline",
+    kpi3: "-14 LUFS", kpi3Label: "Broadcast Mix",
+    kpi4: "6-Track", kpi4Label: "Doc Architecture",
+    tracks: {
+      v3: [{ name: "Region Map & Title Card", flex: 2, inOut: "00:00:04:00 → 00:00:12:00", trans: "Cross Dissolve 18f", color: "Clean Serif Overlay", notes: "Geographic context anchoring the journey." }, { name: "Historical Site Callout", flex: 2, inOut: "00:01:08:00 → 00:01:22:00", trans: "Ease Slide", color: "Film Grain", notes: "Subtle archival & cultural context." }],
+      v2: [{ name: "4K Drone Landscape Sweeps", flex: 3, inOut: "00:00:12:00 → 00:00:46:00", trans: "Speed Ramp", color: "DaVinci Wide Gamut", notes: "Expansive aerial establishing shots." }, { name: "Cultural Dance & Festival B-Roll", flex: 2, inOut: "00:01:22:00 → 00:01:48:00", trans: "Beat-Matched Cut", color: "Warm Highlight Roll-off", notes: "Rhythmic cuts synced to traditional percussion." }],
+      v1: [{ name: "Cold-Open Scenic Hook", flex: 2, inOut: "00:00:00:00 → 00:00:12:00", trans: "Hard Cut", color: "Rec.709 Natural", notes: "Immediate visual wonder in the first 10 seconds." }, { name: "Storyteller & Local Voices", flex: 3, inOut: "00:00:46:00 → 00:01:55:00", trans: "J-Cut", color: "Skin-Tone Balanced", notes: "Intimate on-location interviews driving narrative." }],
+      a1: [{ name: "Narration & Location Dialogue", flex: 5, inOut: "00:00:00:00 → 00:01:55:00", trans: "Dialogue De-Noise", color: "Vocal Bus -14 LUFS", notes: "Clear voice presence against outdoor wind." }],
+      a2: [{ name: "Ambient Wind, Rivers & Bells", flex: 5, inOut: "00:00:00:00 → 00:01:55:00", trans: "L-Cut Bed", color: "Stereo Field", notes: "Immersive on-location atmosphere." }],
+      a3: [{ name: "Traditional & Cinematic Score", flex: 5, inOut: "00:00:04:00 → 00:01:55:00", trans: "Dynamic Duck", color: "Stem Master", notes: "Swells on aerial reveals, ducks cleanly under speech." }]
+    }
+  },
   tnc: {
     title: "The Nepali Comment (@thenepalicomment) — Investigative Architecture",
     notes: "Delaying primary visual resolution behind a -48dB silence drop curbs early audience drop-off. Built with crisp J-cut interrogation audio and archival document reveals.",
