@@ -418,16 +418,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const nleCaseBtns = document.querySelectorAll('.filter-pill-btn[data-case]');
 
   if (nleContainer && window.NLE_CASE_STUDIES) {
+    function animateKpiValue(id, rawVal) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const str = String(rawVal || '');
+      const m = str.match(/^([^0-9.-]*)(-?\d+(?:\.\d+)?)(.*)$/);
+      if (!m) { el.textContent = str; return; }
+      const prefix = m[1];
+      const target = parseFloat(m[2]);
+      const decimals = (m[2].split('.')[1] || '').length;
+      const suffix = m[3];
+      cancelAnimationFrame(el._kpiRaf);
+      const start = performance.now();
+      const dur = 550;
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = (target * eased).toFixed(decimals);
+        el.textContent = `${prefix}${val}${suffix}`;
+        if (p < 1) el._kpiRaf = requestAnimationFrame(step);
+        else el.textContent = str;
+      };
+      el._kpiRaf = requestAnimationFrame(step);
+    }
+
     function renderNleCase(key) {
       const data = window.NLE_CASE_STUDIES[key] || window.NLE_CASE_STUDIES.tnc;
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
       setTxt('nleTitle', data.title);
       setTxt('nleNotes', data.notes);
-      setTxt('nleKpi1', data.kpi1); setTxt('nleKpi1Label', data.kpi1Label);
-      setTxt('nleKpi2', data.kpi2); setTxt('nleKpi2Label', data.kpi2Label);
-      setTxt('nleKpi3', data.kpi3); setTxt('nleKpi3Label', data.kpi3Label);
-      setTxt('nleKpi4', data.kpi4); setTxt('nleKpi4Label', data.kpi4Label);
+      animateKpiValue('nleKpi1', data.kpi1); setTxt('nleKpi1Label', data.kpi1Label);
+      animateKpiValue('nleKpi2', data.kpi2); setTxt('nleKpi2Label', data.kpi2Label);
+      animateKpiValue('nleKpi3', data.kpi3); setTxt('nleKpi3Label', data.kpi3Label);
+      animateKpiValue('nleKpi4', data.kpi4); setTxt('nleKpi4Label', data.kpi4Label);
 
       const tracksOrder = [
         ['V3 // GFX', 'v3'], ['V2 // B-ROLL', 'v2'], ['V1 // A-ROLL', 'v1'],
