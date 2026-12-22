@@ -479,11 +479,6 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         });
       }
-      return;
-    }
-
-      const firstClip = nleContainer.querySelector('.nle-clip-pill.active') || nleContainer.querySelector('.nle-clip-pill');
-      if (firstClip) inspectClip(firstClip);
     }
 
     nleCaseBtns.forEach(btn => {
