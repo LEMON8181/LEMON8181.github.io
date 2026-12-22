@@ -617,13 +617,25 @@ body.theme-dark .hero-headline em {
 }
 
 .reel-media-wrap img,
-.reel-media-wrap video {
+.reel-media-wrap video,
+.reel-media-wrap iframe {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border: 0;
   transition: transform 0.35s ease;
+}
+
+.reel-media-wrap iframe {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.reel-card.has-autoplay .play-overlay {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .reel-card:hover .reel-media-wrap img {
@@ -2009,7 +2021,9 @@ body.theme-dark .about-bg-dither {
 }
 
 .hero-arc-card.is-vertical iframe {
-  transform: scale(0.54);
+  width: 340%;
+  height: 340%;
+  transform: scale(0.32);
   transform-origin: 0 0;
 }
 
