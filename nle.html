@@ -74,22 +74,15 @@
       <div class="nle-layout">
         <div>
           <div class="timeline-box">
-            <div class="kicker-label" style="margin-bottom: 14px;">6-TRACK SEQUENCE SCHEMATIC (CLICK ANY CLIP TO INSPECT)</div>
-            <div id="nleTimelineTracks"></div>
+            <div class="kicker-label" style="margin-bottom: 14px;">REAL CUT SCREENING // CLICK ANY CHAPTER TO SEEK</div>
+            <div class="nle-player-wrap">
+              <iframe id="nleVideoIframe" src="" title="NLE Case Study Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
           </div>
 
           <div class="timeline-box" style="margin-top: 20px; background: var(--bg);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px;">
-              <span class="kicker-label" style="margin-bottom: 0;">CLIP INSPECTOR</span>
-              <span class="ledger-pill" id="hudTrackBadge" style="margin-top: 0;">V1 // A-ROLL</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 13px; margin-bottom: 12px;">
-              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">CLIP:</span> <strong id="hudClipName">&mdash;</strong></div>
-              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">IN/OUT:</span> <span id="hudTimecodes" style="font-family: var(--mono); font-size: 12px;">&mdash;</span></div>
-              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">TRANSITION:</span> <span id="hudTransition">&mdash;</span></div>
-              <div><span style="color: var(--muted); font-family: var(--mono); font-size: 11px;">COLOR / GRADE:</span> <span id="hudColor">&mdash;</span></div>
-            </div>
-            <p id="hudEditorialNotes" style="font-size: 13px; color: var(--muted); line-height: 1.55;"></p>
+            <div class="kicker-label" style="margin-bottom: 12px;">EDIT CHAPTERS &amp; BEAT MARKERS</div>
+            <div id="nleChaptersList" class="nle-chapters-list"></div>
           </div>
         </div>
 

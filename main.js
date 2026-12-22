@@ -414,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 7. NLE CONSOLE INTERACTIVE ENGINE (For nle.html)
-  const nleContainer = document.getElementById('nleTimelineTracks');
+  const nleContainer = document.getElementById('nleChaptersList') || document.getElementById('nleTimelineTracks');
   const nleCaseBtns = document.querySelectorAll('.filter-pill-btn[data-case]');
 
   if (nleContainer && window.NLE_CASE_STUDIES) {
@@ -453,45 +453,34 @@ document.addEventListener('DOMContentLoaded', () => {
       animateKpiValue('nleKpi3', data.kpi3); setTxt('nleKpi3Label', data.kpi3Label);
       animateKpiValue('nleKpi4', data.kpi4); setTxt('nleKpi4Label', data.kpi4Label);
 
-      const tracksOrder = [
-        ['V3 // GFX', 'v3'], ['V2 // B-ROLL', 'v2'], ['V1 // A-ROLL', 'v1'],
-        ['A1 // DIALOGUE', 'a1'], ['A2 // FOLEY', 'a2'], ['A3 // SCORE', 'a3']
-      ];
-
-      nleContainer.innerHTML = tracksOrder.map(([label, k]) => `
-        <div class="nle-track-row">
-          <div class="nle-track-label">${label}</div>
-          <div class="nle-clips-strip">
-            ${(data.tracks[k] || []).map((c, idx) => `
-              <button type="button" class="nle-clip-pill ${k === 'v1' && idx === 0 ? 'active' : ''}"
-                      style="flex: ${c.flex || 1};"
-                      data-track="${label}"
-                      data-name="${c.name}"
-                      data-inout="${c.inOut}"
-                      data-trans="${c.trans}"
-                      data-color="${c.color}"
-                      data-notes="${c.notes}">
-                ${c.name}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      function inspectClip(btn) {
-        nleContainer.querySelectorAll('.nle-clip-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        setTxt('hudTrackBadge', btn.getAttribute('data-track'));
-        setTxt('hudClipName', btn.getAttribute('data-name'));
-        setTxt('hudTimecodes', btn.getAttribute('data-inout'));
-        setTxt('hudTransition', btn.getAttribute('data-trans'));
-        setTxt('hudColor', btn.getAttribute('data-color'));
-        setTxt('hudEditorialNotes', btn.getAttribute('data-notes'));
+      const nleChaptersList = document.getElementById('nleChaptersList');
+      const nleVideoIframe = document.getElementById('nleVideoIframe');
+      if (nleVideoIframe && data.videoId) {
+        nleVideoIframe.src = `https://www.youtube.com/embed/${data.videoId}?enablejsapi=1&rel=0&cc_load_policy=0&origin=${encodeURIComponent(window.location.origin)}`;
       }
-
-      nleContainer.querySelectorAll('.nle-clip-pill').forEach(btn => {
-        btn.addEventListener('click', () => inspectClip(btn));
-      });
+      if (nleChaptersList) {
+        const chapters = data.chapters || [];
+        nleChaptersList.innerHTML = chapters.map((ch, idx) => `
+          <button type="button" class="nle-chapter-btn${idx === 0 ? ' active' : ''}" data-seek="${ch.timeSec}">
+            <span class="nle-chapter-time">${ch.timeLabel}</span>
+            <span class="nle-chapter-title">${ch.label}</span>
+            <span class="nle-chapter-note">${ch.note}</span>
+          </button>
+        `).join('');
+        nleChaptersList.querySelectorAll('.nle-chapter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            nleChaptersList.querySelectorAll('.nle-chapter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const sec = Number(btn.getAttribute('data-seek')) || 0;
+            if (nleVideoIframe && nleVideoIframe.contentWindow) {
+              nleVideoIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [sec, true] }), '*');
+              nleVideoIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+            }
+          });
+        });
+      }
+      return;
+    }
 
       const firstClip = nleContainer.querySelector('.nle-clip-pill.active') || nleContainer.querySelector('.nle-clip-pill');
       if (firstClip) inspectClip(firstClip);
