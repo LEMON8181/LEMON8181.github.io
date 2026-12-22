@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
           matched.aspect === 'vertical'
         );
       } else {
-        const fallbackTitle = urlParams.get('title') || '70MM-ARCHIVE // FEATURED REEL';
+        const fallbackTitle = urlParams.get('title') || 'FILM-ARCHIVE // FEATURED REEL';
         openVideoModal(urlVideoId, fallbackTitle, '', false);
       }
     }
@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
       <div class="${cls}" data-arc-idx="${i}" data-video-src="${item.id}" data-video-title="${item.title}" data-video-notes="${item.notes}" data-video-aspect="${item.aspect || 'horizontal'}">
         <img src="${item.thumb}" alt="${item.title}" width="360" height="270" decoding="async" />
-        <a class="hero-arc-link" href="${href}" aria-label="Open ${item.title} in 70mm-Archive"></a>
+        <a class="hero-arc-link" href="${href}" aria-label="Open ${item.title} in Film-Archive"></a>
         <div class="hero-arc-meta">
           <span class="hero-arc-title">${item.title}</span>
           <button type="button" class="hero-arc-play" aria-label="Play or Pause ${item.title}" title="Play / Pause">&#10074;&#10074;</button>
